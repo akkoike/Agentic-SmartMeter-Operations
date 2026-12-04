@@ -2,4 +2,4 @@
 # Also needs a JDK 17 under .data/tools/jdk-17* and, on a repository path with spaces or non-ASCII characters, an ASCII
 # junction to the repository (see tests/unit/fabric/conftest.py). The tests are skipped when these are missing.
 #   .venv\Scripts\python -m pip install -r requirements-spark.txt
-pyspark>=4.0,<4.1
+pyspark>=4.3.0,<4.4

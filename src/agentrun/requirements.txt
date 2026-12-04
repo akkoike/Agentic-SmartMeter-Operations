@@ -1,15 +1,15 @@
 # Runtime dependencies of the runner (Azure Functions Flex Consumption, Python 3.13).
-azure-functions>=1.21,<2
-azure-identity>=1.19,<2
-azure-data-tables>=12.6,<13
-azure-storage-blob>=12.24,<13
-azure-storage-queue>=12.12,<13
+azure-functions>=2.4.0,<3
+azure-identity>=1.27.0,<2
+azure-data-tables>=12.7.0,<13
+azure-storage-blob>=12.31.1,<13
+azure-storage-queue>=12.18.1,<13
 azure-ai-projects>=2.10,<3
-openai>=2,<4
-azure-monitor-opentelemetry>=1.6,<2
-opentelemetry-api>=1.30,<2
-pydantic>=2.9,<3
-tzdata>=2025.2
+openai>=3.61.0,<4
+azure-monitor-opentelemetry>=1.8.12,<2
+opentelemetry-api>=1.45.2,<2
+pydantic>=2.14.4,<3
+tzdata>=2026.6
 # Lakehouse SQL analytics endpoint (lakehouse.py): mssql-python first, pyodbc + ODBC Driver 18 as the fallback
-mssql-python>=1.0,<2
-pyodbc>=5.2,<6
+mssql-python>=1.19.0,<2
+pyodbc>=5.5.0,<6
