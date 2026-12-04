@@ -1,0 +1,3 @@
+scenario: S1_normal
+title: S1 Normal operation
+description: No injection. Missing readings at 0.5 % only. Loss reconciliation is recorded; no proposal is created.

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invalid: the snapshot carries a (fictitious) name. Personal fields must never reach Azure. Expected: XSD failure, HTTP 400. -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>CustomerAgreements</Noun>
+    <Revision>1.1</Revision>
+    <Timestamp>2026-11-02T18:30:00Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>MDMS-JW-INVALID-0004</MessageID>
+    <Property>
+      <Name>partNumber</Name>
+      <Value>1</Value>
+    </Property>
+    <Property>
+      <Name>partCount</Name>
+      <Value>1</Value>
+    </Property>
+  </Header>
+  <Payload>
+    <CustomerAgreements xmlns="urn:ama17:demo:CustomerAgreements:1.0">
+      <CustomerAgreement>
+        <customerId>CUS-7F3A01</customerId>
+        <name>Test Person</name>
+        <meterId>MTR-0001</meterId>
+        <transformerId>TR-01</transformerId>
+        <feederId>FD-01</feederId>
+        <paymentType>PREPAID</paymentType>
+        <tariffCode>RES-PRE-1</tariffCode>
+        <vulnerable>false</vulnerable>
+        <preferredLanguage>hi</preferredLanguage>
+        <timeZone>Asia/Kolkata</timeZone>
+        <arrearsAmount>0.00</arrearsAmount>
+      </CustomerAgreement>
+    </CustomerAgreements>
+  </Payload>
+</RequestMessage>

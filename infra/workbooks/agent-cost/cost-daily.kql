@@ -1,0 +1,3 @@
+costLaunches
+| summarize costUsd = sum(costUsd) by day = bin(TimeGenerated, 1d), agent
+| order by day asc, agent asc

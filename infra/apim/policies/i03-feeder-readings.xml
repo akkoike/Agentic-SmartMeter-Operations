@@ -1,0 +1,78 @@
+<!--
+  I-03 POST /v1/feeder-readings: validate the CIM MeterReadings XML (schema cim-meterreadings) whose metering points
+  are transformers and feeders (UsagePoint), then reshape it into one JSON row per asset and interval (spec 6.4, 7.3).
+-->
+<policies>
+  <inbound>
+    <base />
+    <include-fragment fragment-id="ama17-max-size" />
+    <validate-content unspecified-content-type-action="prevent" max-size="1048576" size-exceeded-action="prevent" errors-variable-name="schemaErrors">
+      <content type="application/xml" validate-as="xml" schema-id="cim-meterreadings" action="prevent" />
+    </validate-content>
+    <!-- Attribute expressions cannot contain generics, so the metering point kind is computed in an element value. -->
+    <set-header name="X-Ama17-Point" exists-action="override">
+      <value>@(context.Request.Body.As<XDocument>(preserveContent: true).Descendants(XName.Get("Meter", "http://iec.ch/TC57/2011/MeterReadings#")).Any() ? "meter" : "usagepoint")</value>
+    </set-header>
+    <choose>
+      <when condition="@(context.Request.Headers.GetValueOrDefault(&quot;X-Ama17-Point&quot;, &quot;&quot;) == &quot;meter&quot;)">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"meter readings must be sent to /v1/readings"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <set-header name="X-Ama17-Point" exists-action="delete" />
+    <set-body>@{
+      var doc = context.Request.Body.As<XDocument>(preserveContent: false);
+      XNamespace m = "http://iec.ch/TC57/2011/schema/message";
+      XNamespace r = "http://iec.ch/TC57/2011/MeterReadings#";
+      var header = doc.Root.Element(m + "Header");
+      var feederReadings = new JArray();
+      foreach (var meterReading in doc.Descendants(r + "MeterReading")) {
+        var usagePoint = meterReading.Element(r + "UsagePoint");
+        // Rows are keyed by interval start in a dictionary; LINQ grouping types are not allowed in API Management.
+        var rows = new Dictionary<string, JObject>();
+        foreach (var reading in meterReading.Elements(r + "Readings")) {
+          var start = (string)reading.Element(r + "timePeriod").Element(r + "start");
+          JObject row;
+          if (!rows.TryGetValue(start, out row)) {
+            row = new JObject();
+            row["assetId"] = (string)usagePoint.Element(r + "mRID");
+            row["assetType"] = (string)usagePoint.Element(r + "type");
+            row["intervalStart"] = start;
+            rows[start] = row;
+            feederReadings.Add(row);
+          }
+          row[(string)reading.Element(r + "ReadingType").Attribute("ref")] = (decimal)reading.Element(r + "value");
+        }
+      }
+      var result = new JObject();
+      result["dataType"] = "feeder-readings";
+      result["requestId"] = (string)context.Variables.GetValueOrDefault("requestId", "");
+      result["batchId"] = (string)header.Element(m + "MessageID");
+      result["hesId"] = (string)header.Element(m + "Source");
+      result["sentAt"] = (string)header.Element(m + "Timestamp");
+      result["schemaVersion"] = (string)header.Element(m + "Revision");
+      result["feederReadings"] = feederReadings;
+      return result.ToString(Newtonsoft.Json.Formatting.None);
+    }</set-body>
+    <set-header name="Content-Type" exists-action="override">
+      <value>application/atom+xml;type=entry;charset=utf-8</value>
+    </set-header>
+    <set-header name="dataType" exists-action="override">
+      <value>feeder-readings</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

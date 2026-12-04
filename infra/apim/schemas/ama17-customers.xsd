@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Request envelope for I-04 (customer snapshot): IEC 61968-100 RequestMessage with the demo CustomerAgreements payload.
+  Registered in API Management as schema "ama17-customers".
+  Revision 1.1 (2026-11-05, T-64; 02-spec D-69): a snapshot is sent in parts (one per feeder). The header carries the
+  part number and part count as IEC 61968-100 header properties (Property/Name, Property/Value), exactly once each.
+  The shared HeaderType of I-01 to I-03 is extended here, not changed. partNumber <= partCount is checked by the
+  policy (XSD 1.0 cannot compare two values).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/schema/message"
+           xmlns:msg="http://iec.ch/TC57/2011/schema/message"
+           xmlns:ca="urn:ama17:demo:CustomerAgreements:1.0"
+           targetNamespace="http://iec.ch/TC57/2011/schema/message"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="/schemas/cim-message-header"/>
+  <xs:import namespace="urn:ama17:demo:CustomerAgreements:1.0" schemaLocation="/schemas/ama17-customers-payload"/>
+
+  <xs:simpleType name="PartPropertyName">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="partNumber"/>
+      <xs:enumeration value="partCount"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PartValue">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="PartProperty">
+    <xs:sequence>
+      <xs:element name="Name" type="PartPropertyName"/>
+      <xs:element name="Value" type="PartValue"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CustomerAgreementsHeaderType">
+    <xs:complexContent>
+      <xs:extension base="HeaderType">
+        <xs:sequence>
+          <xs:element name="Property" type="PartProperty" minOccurs="2" maxOccurs="2"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:element name="RequestMessage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Header" type="CustomerAgreementsHeaderType">
+          <xs:unique name="OnePartPropertyEach">
+            <xs:selector xpath="msg:Property"/>
+            <xs:field xpath="msg:Name"/>
+          </xs:unique>
+        </xs:element>
+        <xs:element name="Payload">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ref="ca:CustomerAgreements"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

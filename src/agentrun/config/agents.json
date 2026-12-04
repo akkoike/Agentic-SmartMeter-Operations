@@ -1,0 +1,154 @@
+{
+  "version": "2026-11-10.1",
+  "description": "Agent settings enforced by the runner (FR-14, FR-15, G-06, 04 D-66 (f)). Every limit is a demo setting (assumption).",
+  "parallelism": 4,
+  "defaults": {
+    "model": "gpt-54-mini",
+    "temperature": 0.2,
+    "maxToolCalls": 10,
+    "maxOutputTokens": 2000,
+    "maxProposalsPerRun": 5,
+    "timeoutSeconds": 120,
+    "ttlHours": 24
+  },
+  "approval": {
+    "singleOnlyAutonomy": [
+      "L2"
+    ],
+    "singleOnlyProposalTypes": [
+      "DISCONNECT_NOTICE",
+      "DISCONNECT"
+    ]
+  },
+  "safety": {
+    "harmSeverityThreshold": 2
+  },
+  "prefilter": {
+    "dropRatio": 0.4,
+    "peerRatio": 0.7,
+    "areaTop": 15,
+    "lossThreshold": 0.1,
+    "reminderDays": 14,
+    "outageLookbackMinutes": 60,
+    "outageMinMeters": 2,
+    "outageTransformerShare": 0.5
+  },
+  "collection": {
+    "maxInstallments": 6,
+    "minInstallmentShare": "1/6",
+    "currency": "INR"
+  },
+  "agents": {
+    "A-01": {
+      "name": "LOSS_RECONCILIATION",
+      "foundryAgent": "ama17-a01-loss-reconciliation",
+      "prompt": "agents/A-01.md",
+      "autonomy": "L4",
+      "triggers": [
+        "daily",
+        "manual"
+      ],
+      "proposalTypes": [
+        "LOSS_INVESTIGATION"
+      ],
+      "tools": [
+        "get_energy_balance",
+        "get_meter_series",
+        "get_theft_features"
+      ],
+      "maxRunsPerDataDay": 10,
+      "maxProposalsPerDataDay": 10,
+      "maxLaunchesPerHour": 30
+    },
+    "A-02": {
+      "name": "THEFT_PATTERN",
+      "foundryAgent": "ama17-a02-theft-pattern",
+      "parallelism": 2,
+      "prompt": "agents/A-02.md",
+      "autonomy": "L2",
+      "triggers": [
+        "daily",
+        "alert",
+        "manual"
+      ],
+      "proposalTypes": [
+        "THEFT_CASE_CANDIDATE"
+      ],
+      "tools": [
+        "get_meter_events",
+        "get_meter_series",
+        "get_theft_features",
+        "get_energy_balance",
+        "get_area_candidates"
+      ],
+      "maxRunsPerDataDay": 20,
+      "maxProposalsPerDataDay": 20,
+      "maxLaunchesPerHour": 30
+    },
+    "A-03": {
+      "name": "PREPAID_LIFECYCLE",
+      "foundryAgent": "ama17-a03-prepaid-lifecycle",
+      "prompt": "agents/A-03.md",
+      "autonomy": "L3",
+      "triggers": [
+        "daily",
+        "alert"
+      ],
+      "proposalTypes": [
+        "LOW_CREDIT_NOTICE",
+        "DISCONNECT_NOTICE",
+        "DISCONNECT",
+        "RECONNECT"
+      ],
+      "tools": [
+        "get_prepaid_status",
+        "get_meter_series",
+        "get_policy"
+      ],
+      "maxOutputTokens": 4000,
+      "maxRunsPerDataDay": 30,
+      "maxProposalsPerDataDay": 30,
+      "maxLaunchesPerHour": 30
+    },
+    "A-04": {
+      "name": "OUTAGE_DISPATCH",
+      "foundryAgent": "ama17-a04-outage-dispatch",
+      "prompt": "agents/A-04.md",
+      "autonomy": "L3",
+      "triggers": [
+        "alert"
+      ],
+      "proposalTypes": [
+        "OUTAGE_DISPATCH"
+      ],
+      "tools": [
+        "get_outage_cluster",
+        "get_meter_events"
+      ],
+      "ttlHours": 2,
+      "maxRunsPerDataDay": 20,
+      "maxProposalsPerDataDay": 20,
+      "maxLaunchesPerHour": 30
+    },
+    "A-05": {
+      "name": "COLLECTION",
+      "foundryAgent": "ama17-a05-collection",
+      "prompt": "agents/A-05.md",
+      "autonomy": "L3",
+      "triggers": [
+        "daily"
+      ],
+      "proposalTypes": [
+        "COLLECTION_MESSAGE"
+      ],
+      "tools": [
+        "get_arrears",
+        "get_policy"
+      ],
+      "maxOutputTokens": 4000,
+      "maxRunsPerDataDay": 30,
+      "maxProposalsPerDataDay": 30,
+      "maxLaunchesPerHour": 30
+    }
+  }
+}

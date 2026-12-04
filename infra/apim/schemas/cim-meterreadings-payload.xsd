@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IEC 61968-9 MeterReadings, simplified for the demo (I-01 meter readings, I-03 transformer/feeder readings).
+  ReadingType/@ref uses the JSON field names of spec 6.2 and 6.4; production replaces them with CIM ReadingType codes.
+  Registered in API Management as schema "cim-meterreadings-payload".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/MeterReadings#"
+           targetNamespace="http://iec.ch/TC57/2011/MeterReadings#"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="UtcDateTime">
+    <xs:restriction base="xs:dateTime">
+      <xs:pattern value=".+Z"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._\-]{1,64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingTypeRef">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="importKWh"/>
+      <xs:enumeration value="exportKWh"/>
+      <xs:enumeration value="voltageV"/>
+      <xs:enumeration value="currentA"/>
+      <xs:enumeration value="powerFactor"/>
+      <xs:enumeration value="balance"/>
+      <xs:enumeration value="suppliedKWh"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="QualityRef">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="VALID"/>
+      <xs:enumeration value="ESTIMATED"/>
+      <xs:enumeration value="MISSING"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="UsagePointType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TRANSFORMER"/>
+      <xs:enumeration value="FEEDER"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="MeterReadings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MeterReading" maxOccurs="1000">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:choice>
+                <xs:element name="Meter">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="mRID" type="Identifier"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+                <xs:element name="UsagePoint">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="mRID" type="Identifier"/>
+                      <xs:element name="type" type="UsagePointType"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:choice>
+              <xs:element name="Readings" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="timePeriod">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="start" type="UtcDateTime"/>
+                          <xs:element name="end" type="UtcDateTime"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="value" type="xs:decimal"/>
+                    <xs:element name="ReadingQualities" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ReadingQualityType">
+                            <xs:complexType>
+                              <xs:attribute name="ref" type="QualityRef" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="ReadingType">
+                      <xs:complexType>
+                        <xs:attribute name="ref" type="ReadingTypeRef" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

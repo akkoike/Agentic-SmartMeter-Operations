@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- I-04 part 4 of 4 (feeder FD-04): postpaid paid on time with an empty remarks element (left out of the JSON),
+     prepaid without remarks (empty billingHistory). -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>CustomerAgreements</Noun>
+    <Revision>1.1</Revision>
+    <Timestamp>2026-11-02T18:30:00Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>MDMS-JW-20261102-SNAP</MessageID>
+    <Property>
+      <Name>partNumber</Name>
+      <Value>4</Value>
+    </Property>
+    <Property>
+      <Name>partCount</Name>
+      <Value>4</Value>
+    </Property>
+  </Header>
+  <Payload>
+    <CustomerAgreements xmlns="urn:ama17:demo:CustomerAgreements:1.0">
+      <CustomerAgreement>
+        <customerId>CUS-A1B951</customerId>
+        <meterId>MTR-1951</meterId>
+        <transformerId>TR-40</transformerId>
+        <feederId>FD-04</feederId>
+        <paymentType>POSTPAID</paymentType>
+        <tariffCode>RES-POST-1</tariffCode>
+        <vulnerable>false</vulnerable>
+        <Consent>
+          <type>NOTIFICATION_CHANNEL</type>
+          <legalBasis>CONSENT</legalBasis>
+          <purpose>billing notice by SMS</purpose>
+          <grantedOn>2025-04-01</grantedOn>
+        </Consent>
+        <preferredLanguage>ja</preferredLanguage>
+        <timeZone>Asia/Kolkata</timeZone>
+        <arrearsAmount>0.00</arrearsAmount>
+        <BillingHistory>
+          <billingPeriod>2026-10</billingPeriod>
+          <billedKWh>48.20</billedKWh>
+          <billedAmount>337.40</billedAmount>
+          <dueDate>2026-11-15</dueDate>
+          <paidAmount>337.40</paidAmount>
+          <daysPastDue>0</daysPastDue>
+        </BillingHistory>
+        <BillingHistory>
+          <billingPeriod>2026-09</billingPeriod>
+          <billedKWh>51.00</billedKWh>
+          <billedAmount>357.00</billedAmount>
+          <dueDate>2026-10-15</dueDate>
+          <paidAmount>357.00</paidAmount>
+          <daysPastDue>0</daysPastDue>
+        </BillingHistory>
+        <remarks></remarks>
+      </CustomerAgreement>
+      <CustomerAgreement>
+        <customerId>CUS-E5F200</customerId>
+        <meterId>MTR-2000</meterId>
+        <transformerId>TR-40</transformerId>
+        <feederId>FD-04</feederId>
+        <paymentType>PREPAID</paymentType>
+        <tariffCode>RES-PRE-1</tariffCode>
+        <vulnerable>false</vulnerable>
+        <Consent>
+          <type>PREPAID_CHOICE</type>
+          <legalBasis>CONSENT</legalBasis>
+          <purpose>prepaid metering</purpose>
+          <grantedOn>2026-04-01</grantedOn>
+          <expiresOn>2027-03-31</expiresOn>
+        </Consent>
+        <preferredLanguage>hi</preferredLanguage>
+        <timeZone>Asia/Kolkata</timeZone>
+        <arrearsAmount>0.00</arrearsAmount>
+      </CustomerAgreement>
+    </CustomerAgreements>
+  </Payload>
+</RequestMessage>

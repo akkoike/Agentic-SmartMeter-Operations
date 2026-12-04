@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Schema-valid, but transformer/feeder readings sent to /v1/readings. Expected: HTTP 400 from the I-01 policy. -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>MeterReadings</Noun>
+    <Revision>1.0</Revision>
+    <Timestamp>2026-11-02T00:16:20Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>HES-JW-INVALID-0005</MessageID>
+  </Header>
+  <Payload>
+    <MeterReadings xmlns="http://iec.ch/TC57/2011/MeterReadings#">
+      <MeterReading>
+        <UsagePoint><mRID>TR-01</mRID><type>TRANSFORMER</type></UsagePoint>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0.5912</value>
+          <ReadingType ref="suppliedKWh"/>
+        </Readings>
+      </MeterReading>
+    </MeterReadings>
+  </Payload>
+</RequestMessage>

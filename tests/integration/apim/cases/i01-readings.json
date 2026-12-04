@@ -1,0 +1,36 @@
+{
+  "dataType": "readings",
+  "batchId": "HES-JW-20261102-0030-0001",
+  "hesId": "MOCK-HES-JW",
+  "sentAt": "2026-11-02T00:31:05Z",
+  "schemaVersion": "1.0",
+  "readings": [
+    {
+      "meterId": "MTR-0001",
+      "intervalStart": "2026-11-02T00:00:00Z",
+      "intervalMinutes": 15,
+      "importKWh": 0.1825,
+      "quality": "VALID",
+      "exportKWh": 0.0,
+      "voltageV": 229.8,
+      "currentA": 3.21,
+      "powerFactor": 0.962,
+      "balance": 412.50
+    },
+    {
+      "meterId": "MTR-0001",
+      "intervalStart": "2026-11-02T00:15:00Z",
+      "intervalMinutes": 15,
+      "importKWh": 0.1790,
+      "quality": "ESTIMATED",
+      "balance": 412.32
+    },
+    {
+      "meterId": "MTR-0002",
+      "intervalStart": "2026-11-02T00:00:00Z",
+      "intervalMinutes": 15,
+      "importKWh": 0,
+      "quality": "MISSING"
+    }
+  ]
+}

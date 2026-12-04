@@ -1,0 +1,2128 @@
+{
+ "generatorVersion": "0.2.0",
+ "hotspotTransformers": [
+  "TR-04",
+  "TR-05",
+  "TR-11",
+  "TR-12",
+  "TR-13",
+  "TR-14",
+  "TR-15",
+  "TR-16",
+  "TR-17",
+  "TR-20",
+  "TR-23",
+  "TR-25",
+  "TR-26",
+  "TR-27",
+  "TR-28",
+  "TR-29",
+  "TR-30",
+  "TR-31",
+  "TR-33",
+  "TR-35"
+ ],
+ "meters": {
+  "MTR-0001": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.4761
+  },
+  "MTR-0002": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.9935
+  },
+  "MTR-0003": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.324
+  },
+  "MTR-0004": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.8171
+  },
+  "MTR-0005": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.3555
+  },
+  "MTR-0006": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 3.2562
+  },
+  "MTR-0007": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.3678
+  },
+  "MTR-0008": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.3955
+  },
+  "MTR-0009": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.5709
+  },
+  "MTR-0010": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.4553
+  },
+  "MTR-0011": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 2.4955
+  },
+  "MTR-0012": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.0451
+  },
+  "MTR-0013": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.3738
+  },
+  "MTR-0014": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.1166
+  },
+  "MTR-0015": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.8774
+  },
+  "MTR-0016": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.5622
+  },
+  "MTR-0017": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.2457
+  },
+  "MTR-0018": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.3894
+  },
+  "MTR-0019": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.4604
+  },
+  "MTR-0020": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.4015
+  },
+  "MTR-0021": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.0703
+  },
+  "MTR-0022": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.1809
+  },
+  "MTR-0023": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.1871
+  },
+  "MTR-0024": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.0561
+  },
+  "MTR-0025": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.1868
+  },
+  "MTR-0026": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.3692
+  },
+  "MTR-0027": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.1003
+  },
+  "MTR-0028": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.0245
+  },
+  "MTR-0029": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.9882
+  },
+  "MTR-0030": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.1763
+  },
+  "MTR-0031": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.596
+  },
+  "MTR-0032": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.1142
+  },
+  "MTR-0033": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.7771
+  },
+  "MTR-0034": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.0852
+  },
+  "MTR-0035": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.883
+  },
+  "MTR-0036": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.7857
+  },
+  "MTR-0037": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.179
+  },
+  "MTR-0038": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.7443
+  },
+  "MTR-0039": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.8794
+  },
+  "MTR-0040": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.5547
+  },
+  "MTR-0041": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.2309
+  },
+  "MTR-0042": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 7.1543
+  },
+  "MTR-0043": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.0015
+  },
+  "MTR-0044": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 2.1043
+  },
+  "MTR-0045": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.9781
+  },
+  "MTR-0046": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.475
+  },
+  "MTR-0047": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.9507
+  },
+  "MTR-0048": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 8.4427
+  },
+  "MTR-0049": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 6.8913
+  },
+  "MTR-0050": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-01",
+   "trueDailyKWh": 9.4754
+  },
+  "MTR-0051": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.3831
+  },
+  "MTR-0052": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.9651
+  },
+  "MTR-0053": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.9614
+  },
+  "MTR-0054": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.9092
+  },
+  "MTR-0055": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.9103
+  },
+  "MTR-0056": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.7549
+  },
+  "MTR-0057": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.4678
+  },
+  "MTR-0058": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.2242
+  },
+  "MTR-0059": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.0403
+  },
+  "MTR-0060": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.4724
+  },
+  "MTR-0061": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.973
+  },
+  "MTR-0062": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.8631
+  },
+  "MTR-0063": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.4836
+  },
+  "MTR-0064": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.4899
+  },
+  "MTR-0065": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.0881
+  },
+  "MTR-0066": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.0666
+  },
+  "MTR-0067": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.0407
+  },
+  "MTR-0068": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.1528
+  },
+  "MTR-0069": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.2169
+  },
+  "MTR-0070": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.3242
+  },
+  "MTR-0071": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.3872
+  },
+  "MTR-0072": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.4735
+  },
+  "MTR-0073": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.9422
+  },
+  "MTR-0074": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.7236
+  },
+  "MTR-0075": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.567
+  },
+  "MTR-0076": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.3836
+  },
+  "MTR-0077": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.5716
+  },
+  "MTR-0078": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.715
+  },
+  "MTR-0079": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.9293
+  },
+  "MTR-0080": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.9637
+  },
+  "MTR-0081": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.7229
+  },
+  "MTR-0082": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.764
+  },
+  "MTR-0083": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.7026
+  },
+  "MTR-0084": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.727
+  },
+  "MTR-0085": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.4462
+  },
+  "MTR-0086": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 3.0402
+  },
+  "MTR-0087": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.7761
+  },
+  "MTR-0088": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.5869
+  },
+  "MTR-0089": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.4871
+  },
+  "MTR-0090": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 3.1798
+  },
+  "MTR-0091": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 9.0635
+  },
+  "MTR-0092": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.4802
+  },
+  "MTR-0093": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.3471
+  },
+  "MTR-0094": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.7023
+  },
+  "MTR-0095": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.4697
+  },
+  "MTR-0096": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.5599
+  },
+  "MTR-0097": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 6.8493
+  },
+  "MTR-0098": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.0676
+  },
+  "MTR-0099": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 7.9134
+  },
+  "MTR-0100": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-02",
+   "trueDailyKWh": 8.2087
+  },
+  "MTR-0101": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.6405
+  },
+  "MTR-0102": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.5604
+  },
+  "MTR-0103": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.258
+  },
+  "MTR-0104": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.7696
+  },
+  "MTR-0105": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.8223
+  },
+  "MTR-0106": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.0397
+  },
+  "MTR-0107": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.592
+  },
+  "MTR-0108": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.2498
+  },
+  "MTR-0109": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.2657
+  },
+  "MTR-0110": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.0076
+  },
+  "MTR-0111": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.1772
+  },
+  "MTR-0112": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.8024
+  },
+  "MTR-0113": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.393
+  },
+  "MTR-0114": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.8266
+  },
+  "MTR-0115": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.0687
+  },
+  "MTR-0116": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.5239
+  },
+  "MTR-0117": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.4782
+  },
+  "MTR-0118": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.6727
+  },
+  "MTR-0119": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.9077
+  },
+  "MTR-0120": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.3908
+  },
+  "MTR-0121": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.1357
+  },
+  "MTR-0122": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.2096
+  },
+  "MTR-0123": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.557
+  },
+  "MTR-0124": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.5812
+  },
+  "MTR-0125": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.5899
+  },
+  "MTR-0126": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.49
+  },
+  "MTR-0127": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.282
+  },
+  "MTR-0128": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.8862
+  },
+  "MTR-0129": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.9008
+  },
+  "MTR-0130": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.9884
+  },
+  "MTR-0131": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.5624
+  },
+  "MTR-0132": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 3.2518
+  },
+  "MTR-0133": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.7833
+  },
+  "MTR-0134": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.3151
+  },
+  "MTR-0135": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.3016
+  },
+  "MTR-0136": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 2.3938
+  },
+  "MTR-0137": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.7411
+  },
+  "MTR-0138": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.729
+  },
+  "MTR-0139": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.9073
+  },
+  "MTR-0140": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.3584
+  },
+  "MTR-0141": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.7376
+  },
+  "MTR-0142": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.8812
+  },
+  "MTR-0143": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 2.2948
+  },
+  "MTR-0144": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.8814
+  },
+  "MTR-0145": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.4837
+  },
+  "MTR-0146": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 9.4972
+  },
+  "MTR-0147": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.7873
+  },
+  "MTR-0148": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 6.9242
+  },
+  "MTR-0149": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 8.2989
+  },
+  "MTR-0150": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-03",
+   "trueDailyKWh": 7.6498
+  },
+  "MTR-0701": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.687
+  },
+  "MTR-0702": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.1243
+  },
+  "MTR-0703": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.6112
+  },
+  "MTR-0704": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.1928
+  },
+  "MTR-0705": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.6121
+  },
+  "MTR-0706": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.2473
+  },
+  "MTR-0707": {
+   "legitLow": false,
+   "meteredFraction": 0.361,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.7058
+  },
+  "MTR-0708": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.6552
+  },
+  "MTR-0709": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.5608
+  },
+  "MTR-0710": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.157
+  },
+  "MTR-0711": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.6331
+  },
+  "MTR-0712": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.3159
+  },
+  "MTR-0713": {
+   "legitLow": false,
+   "meteredFraction": 0.3468,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.1677
+  },
+  "MTR-0714": {
+   "legitLow": false,
+   "meteredFraction": 0.3117,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.9621
+  },
+  "MTR-0715": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.5735
+  },
+  "MTR-0716": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.2891
+  },
+  "MTR-0717": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.5043
+  },
+  "MTR-0718": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.716
+  },
+  "MTR-0719": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.8685
+  },
+  "MTR-0720": {
+   "legitLow": false,
+   "meteredFraction": 0.4284,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.7153
+  },
+  "MTR-0721": {
+   "legitLow": false,
+   "meteredFraction": 0.4054,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.9837
+  },
+  "MTR-0722": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.1148
+  },
+  "MTR-0723": {
+   "legitLow": false,
+   "meteredFraction": 0.386,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.7435
+  },
+  "MTR-0724": {
+   "legitLow": false,
+   "meteredFraction": 0.2897,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.9512
+  },
+  "MTR-0725": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.0465
+  },
+  "MTR-0726": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 2.5975
+  },
+  "MTR-0727": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.9994
+  },
+  "MTR-0728": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.3263
+  },
+  "MTR-0729": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 2.5312
+  },
+  "MTR-0730": {
+   "legitLow": false,
+   "meteredFraction": 0.2672,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.9618
+  },
+  "MTR-0731": {
+   "legitLow": false,
+   "meteredFraction": 0.3325,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.3059
+  },
+  "MTR-0732": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 2.2606
+  },
+  "MTR-0733": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.5149
+  },
+  "MTR-0734": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.8938
+  },
+  "MTR-0735": {
+   "legitLow": false,
+   "meteredFraction": 0.4033,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.3785
+  },
+  "MTR-0736": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.592
+  },
+  "MTR-0737": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.2618
+  },
+  "MTR-0738": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.9901
+  },
+  "MTR-0739": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.5556
+  },
+  "MTR-0740": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.3573
+  },
+  "MTR-0741": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.0625
+  },
+  "MTR-0742": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.2848
+  },
+  "MTR-0743": {
+   "legitLow": false,
+   "meteredFraction": 0.3952,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.8274
+  },
+  "MTR-0744": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.4177
+  },
+  "MTR-0745": {
+   "legitLow": false,
+   "meteredFraction": 0.3288,
+   "tampered": true,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.7153
+  },
+  "MTR-0746": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.5556
+  },
+  "MTR-0747": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 8.3211
+  },
+  "MTR-0748": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 7.5948
+  },
+  "MTR-0749": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 9.9595
+  },
+  "MTR-0750": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-15",
+   "trueDailyKWh": 6.8856
+  },
+  "MTR-1101": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.1102
+  },
+  "MTR-1102": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.4827
+  },
+  "MTR-1103": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.5927
+  },
+  "MTR-1104": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.7024
+  },
+  "MTR-1105": {
+   "legitLow": false,
+   "meteredFraction": 0.2653,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.9057
+  },
+  "MTR-1106": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.637
+  },
+  "MTR-1107": {
+   "legitLow": false,
+   "meteredFraction": 0.4472,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.6172
+  },
+  "MTR-1108": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.7178
+  },
+  "MTR-1109": {
+   "legitLow": false,
+   "meteredFraction": 0.2846,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.8986
+  },
+  "MTR-1110": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.5381
+  },
+  "MTR-1111": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.9239
+  },
+  "MTR-1112": {
+   "legitLow": false,
+   "meteredFraction": 0.2531,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.176
+  },
+  "MTR-1113": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.1696
+  },
+  "MTR-1114": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 2.9759
+  },
+  "MTR-1115": {
+   "legitLow": false,
+   "meteredFraction": 0.308,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.6338
+  },
+  "MTR-1116": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.7342
+  },
+  "MTR-1117": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.1852
+  },
+  "MTR-1118": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.6051
+  },
+  "MTR-1119": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.1675
+  },
+  "MTR-1120": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.6383
+  },
+  "MTR-1121": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.1408
+  },
+  "MTR-1122": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.1186
+  },
+  "MTR-1123": {
+   "legitLow": false,
+   "meteredFraction": 0.444,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.9559
+  },
+  "MTR-1124": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.5322
+  },
+  "MTR-1125": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.1523
+  },
+  "MTR-1126": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.6049
+  },
+  "MTR-1127": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.3706
+  },
+  "MTR-1128": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.5819
+  },
+  "MTR-1129": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.771
+  },
+  "MTR-1130": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 2.7971
+  },
+  "MTR-1131": {
+   "legitLow": false,
+   "meteredFraction": 0.3274,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.7354
+  },
+  "MTR-1132": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.8104
+  },
+  "MTR-1133": {
+   "legitLow": false,
+   "meteredFraction": 0.3292,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.3043
+  },
+  "MTR-1134": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.5254
+  },
+  "MTR-1135": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.2412
+  },
+  "MTR-1136": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.6254
+  },
+  "MTR-1137": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.9028
+  },
+  "MTR-1138": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.4742
+  },
+  "MTR-1139": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.5557
+  },
+  "MTR-1140": {
+   "legitLow": false,
+   "meteredFraction": 0.445,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 9.1704
+  },
+  "MTR-1141": {
+   "legitLow": false,
+   "meteredFraction": 0.4183,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.209
+  },
+  "MTR-1142": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.0563
+  },
+  "MTR-1143": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.3405
+  },
+  "MTR-1144": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.0087
+  },
+  "MTR-1145": {
+   "legitLow": false,
+   "meteredFraction": 0.2593,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 6.4422
+  },
+  "MTR-1146": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.2661
+  },
+  "MTR-1147": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 3.4408
+  },
+  "MTR-1148": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 7.4041
+  },
+  "MTR-1149": {
+   "legitLow": false,
+   "meteredFraction": 0.3762,
+   "tampered": true,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.22
+  },
+  "MTR-1150": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-23",
+   "trueDailyKWh": 8.5201
+  },
+  "MTR-1601": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.9045
+  },
+  "MTR-1602": {
+   "legitLow": false,
+   "meteredFraction": 0.4095,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.5068
+  },
+  "MTR-1603": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.5268
+  },
+  "MTR-1604": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.611
+  },
+  "MTR-1605": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.4225
+  },
+  "MTR-1606": {
+   "legitLow": false,
+   "meteredFraction": 0.2891,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.8303
+  },
+  "MTR-1607": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.9521
+  },
+  "MTR-1608": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.2784
+  },
+  "MTR-1609": {
+   "legitLow": false,
+   "meteredFraction": 0.3063,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.2242
+  },
+  "MTR-1610": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.2024
+  },
+  "MTR-1611": {
+   "legitLow": false,
+   "meteredFraction": 0.2908,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.7981
+  },
+  "MTR-1612": {
+   "legitLow": false,
+   "meteredFraction": 0.4475,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.168
+  },
+  "MTR-1613": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.304
+  },
+  "MTR-1614": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 3.1619
+  },
+  "MTR-1615": {
+   "legitLow": false,
+   "meteredFraction": 0.3659,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.901
+  },
+  "MTR-1616": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.6134
+  },
+  "MTR-1617": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.0096
+  },
+  "MTR-1618": {
+   "legitLow": false,
+   "meteredFraction": 0.2837,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.0465
+  },
+  "MTR-1619": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.3222
+  },
+  "MTR-1620": {
+   "legitLow": false,
+   "meteredFraction": 0.2629,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.4881
+  },
+  "MTR-1621": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.2635
+  },
+  "MTR-1622": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.4908
+  },
+  "MTR-1623": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.1744
+  },
+  "MTR-1624": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.2496
+  },
+  "MTR-1625": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.3708
+  },
+  "MTR-1626": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.8802
+  },
+  "MTR-1627": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.481
+  },
+  "MTR-1628": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.2547
+  },
+  "MTR-1629": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.268
+  },
+  "MTR-1630": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.5014
+  },
+  "MTR-1631": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.2113
+  },
+  "MTR-1632": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 2.8251
+  },
+  "MTR-1633": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.0725
+  },
+  "MTR-1634": {
+   "legitLow": false,
+   "meteredFraction": 0.3568,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.3601
+  },
+  "MTR-1635": {
+   "legitLow": false,
+   "meteredFraction": 0.3953,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.5781
+  },
+  "MTR-1636": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.1978
+  },
+  "MTR-1637": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.1348
+  },
+  "MTR-1638": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.6994
+  },
+  "MTR-1639": {
+   "legitLow": false,
+   "meteredFraction": 0.2817,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.8064
+  },
+  "MTR-1640": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.8048
+  },
+  "MTR-1641": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 8.3137
+  },
+  "MTR-1642": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.1672
+  },
+  "MTR-1643": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.2718
+  },
+  "MTR-1644": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.2163
+  },
+  "MTR-1645": {
+   "legitLow": true,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 2.9671
+  },
+  "MTR-1646": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 6.4338
+  },
+  "MTR-1647": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.4051
+  },
+  "MTR-1648": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 9.9388
+  },
+  "MTR-1649": {
+   "legitLow": false,
+   "meteredFraction": 1.0,
+   "tampered": false,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.5324
+  },
+  "MTR-1650": {
+   "legitLow": false,
+   "meteredFraction": 0.3365,
+   "tampered": true,
+   "transformerId": "TR-33",
+   "trueDailyKWh": 7.5456
+  }
+ },
+ "seed": 42
+}

@@ -1,0 +1,14 @@
+// Unhealthy Defender for Cloud recommendations of the demo resource groups (T-38, FR-19). Azure Resource Graph.
+securityresources
+| where type == "microsoft.security/assessments"
+| extend resourceId = tolower(tostring(coalesce(properties.resourceDetails.Id, properties.resourceDetails.ResourceId)))
+| extend resourceGroup = tostring(split(resourceId, "/")[4])
+| where resourceGroup in~ ({{RESOURCE_GROUPS}})
+| where tostring(properties.status.code) == "Unhealthy"
+| extend severity = tostring(properties.metadata.severity), recommendation = tostring(properties.displayName),
+    resourceName = tostring(split(resourceId, "/")[-1]), resourceType = strcat(split(resourceId, "/")[6], "/", split(resourceId, "/")[7]),
+    portalLink = tostring(properties.links.azurePortal)
+| extend severityOrder = case(severity == "High", 1, severity == "Medium", 2, 3)
+| project severity, recommendation, resourceGroup, resourceName, resourceType, portalLink, severityOrder
+| order by severityOrder asc, recommendation asc, resourceName asc
+| project-away severityOrder

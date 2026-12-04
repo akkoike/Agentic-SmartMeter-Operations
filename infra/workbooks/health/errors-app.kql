@@ -1,0 +1,12 @@
+// Failed requests, failed calls and exceptions of the apps (health workbook, T-74). Log Analytics, Application Insights
+// tables. The two function apps report as unknown_service:python (OpenTelemetry without a service name); the operation
+// name tells them apart. Browser noise of the review screen and the SDK's own configuration polling are left out.
+let noise = dynamic(["GET /favicon.ico", "GET /robots933456.txt"]);
+union
+    (AppRequests | where Success == false | project TimeGenerated, failure = "Failed request", app = AppRoleName, name = Name, detail = ResultCode),
+    (AppDependencies | where Success == false
+        | project TimeGenerated, failure = "Failed call", app = AppRoleName, name = Name, detail = strcat(Target, " ", ResultCode)),
+    (AppExceptions | project TimeGenerated, failure = "Exception", app = AppRoleName, name = OperationName, detail = ExceptionType)
+| where name !in (noise) and name !startswith "GET /AzMonSDK"
+| summarize occurrences = count(), lastSeen = max(TimeGenerated) by failure, app, name, detail
+| order by lastSeen desc

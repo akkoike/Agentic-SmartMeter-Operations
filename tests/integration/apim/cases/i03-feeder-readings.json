@@ -1,0 +1,21 @@
+{
+  "dataType": "feeder-readings",
+  "batchId": "HES-JW-20261102-0015-FDR-0001",
+  "hesId": "MOCK-HES-JW",
+  "sentAt": "2026-11-02T00:16:20Z",
+  "schemaVersion": "1.0",
+  "feederReadings": [
+    {
+      "assetId": "TR-01",
+      "assetType": "TRANSFORMER",
+      "intervalStart": "2026-11-02T00:00:00Z",
+      "suppliedKWh": 0.5912
+    },
+    {
+      "assetId": "FD-01",
+      "assetType": "FEEDER",
+      "intervalStart": "2026-11-02T00:00:00Z",
+      "suppliedKWh": 0.6203
+    }
+  ]
+}

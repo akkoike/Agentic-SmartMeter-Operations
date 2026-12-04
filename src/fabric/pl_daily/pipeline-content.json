@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "description": "AMA-17 daily processing (T-20; design doc 7.4.5, F-403, F-404, F-408): nb_silver -> nb_gold -> nb_run_agent (route daily: one launch per agent; A-01 runs only for deteriorated areas and records the reconciliation).     Scheduled daily; the immediate run (F-408) passes agents=A-01.",
+    "parameters": {
+          "agents": { "type": "string", "defaultValue": "A-01,A-02,A-03,A-05" },
+      "correlation_id": { "type": "string", "defaultValue": "" },
+      "data_time": { "type": "string", "defaultValue": "" }
+    },
+    "activities": [
+      {
+        "name": "silver",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": { "timeout": "0.00:30:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": { "notebookId": "{{NB_SILVER_ID}}", "workspaceId": "{{WORKSPACE_ID}}", "sessionTag": "ama17_daily" }
+      },
+      {
+        "name": "gold",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "silver", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:30:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": { "notebookId": "{{NB_GOLD_ID}}", "workspaceId": "{{WORKSPACE_ID}}", "sessionTag": "ama17_daily" }
+      },
+      {
+        "name": "run_agents",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "gold", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:30:00", "retry": 0, "retryIntervalInSeconds": 30, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "notebookId": "{{NB_RUN_AGENT_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "route": { "value": "daily", "type": "string" },
+            "agents": { "value": { "value": "@pipeline().parameters.agents", "type": "Expression" }, "type": "string" },
+            "correlation_id": { "value": { "value": "@if(empty(pipeline().parameters.correlation_id), concat('daily-', pipeline().RunId), pipeline().parameters.correlation_id)", "type": "Expression" }, "type": "string" },
+            "data_time": { "value": { "value": "@pipeline().parameters.data_time", "type": "Expression" }, "type": "string" }
+          },
+          "sessionTag": "ama17_daily"
+        }
+      }
+    ]
+  }
+}

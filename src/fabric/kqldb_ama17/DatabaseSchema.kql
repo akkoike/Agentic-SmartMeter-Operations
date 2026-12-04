@@ -1,0 +1,205 @@
+// KQL database kqldb_ama17 in Eventhouse evhouse_ama17 (design doc 7.4.3; T-62, 06-tasks decision on routing).
+// Applied with infra/scripts/postdeploy/3e-fabric-items.ps1 as the DatabaseSchema.kql definition part. Synthetic data only.
+//
+// Eventstream es_ingest writes every APIM message as one row into RawIngest (contract C2 as-is). Update policies route
+// the rows by the body field dataType and expand the arrays: readings -> Readings, events -> MeterEvents,
+// feeder-readings -> FeederReadings, customers -> CustomerSnapshots (one row per part). RawIngest and
+// CustomerSnapshots are made available in OneLake and are the Bronze tables bronze_raw and bronze_customers (Lakehouse
+// shortcuts). nb_backfill (T-66) ingests the same message shape into RawIngest, so the same routing applies.
+
+.create-merge table RawIngest (dataType: string, requestId: string, batchId: string, hesId: string, sentAt: datetime, schemaVersion: string, readings: dynamic, events: dynamic, feederReadings: dynamic, snapshotId: string, partNumber: int, partCount: int, snapshotAt: datetime, customers: dynamic, EventProcessedUtcTime: datetime, PartitionId: long, EventEnqueuedUtcTime: datetime)
+
+.create-merge table Readings (meterId: string, intervalStart: datetime, intervalMinutes: int, importKWh: real, exportKWh: real, voltageV: real, currentA: real, powerFactor: real, quality: string, balance: real, batchId: string, requestId: string, ingestedAt: datetime)
+
+.create-merge table MeterEvents (eventId: string, meterId: string, occurredAt: datetime, eventType: string, severity: string, attributes: dynamic, batchId: string, requestId: string, ingestedAt: datetime)
+
+.create-merge table FeederReadings (assetId: string, assetType: string, intervalStart: datetime, suppliedKWh: real, batchId: string, requestId: string, ingestedAt: datetime)
+
+.create-merge table CustomerSnapshots (snapshotId: string, partNumber: int, partCount: int, snapshotAt: datetime, hesId: string, schemaVersion: string, customers: dynamic, requestId: string, ingestedAt: datetime)
+
+.create-or-alter function with (folder = 'ingest', docstring = 'RawIngest readings messages expanded to one row per meter and interval') RouteReadings() {
+    RawIngest
+    | where dataType == 'readings'
+    | mv-expand r = readings
+    | project meterId = tostring(r.meterId), intervalStart = todatetime(r.intervalStart), intervalMinutes = toint(r.intervalMinutes),
+        importKWh = toreal(r.importKWh), exportKWh = toreal(r.exportKWh), voltageV = toreal(r.voltageV), currentA = toreal(r.currentA),
+        powerFactor = toreal(r.powerFactor), quality = tostring(r.quality), balance = toreal(r.balance),
+        batchId, requestId, ingestedAt = ingestion_time()
+}
+
+.create-or-alter function with (folder = 'ingest', docstring = 'RawIngest events messages expanded to one row per event') RouteEvents() {
+    RawIngest
+    | where dataType == 'events'
+    | mv-expand e = events
+    | project eventId = tostring(e.eventId), meterId = tostring(e.meterId), occurredAt = todatetime(e.occurredAt),
+        eventType = tostring(e.eventType), severity = tostring(e.severity), attributes = e.attributes,
+        batchId, requestId, ingestedAt = ingestion_time()
+}
+
+.create-or-alter function with (folder = 'ingest', docstring = 'RawIngest feeder-readings messages expanded to one row per asset and interval') RouteFeederReadings() {
+    RawIngest
+    | where dataType == 'feeder-readings'
+    | mv-expand f = feederReadings
+    | project assetId = tostring(f.assetId), assetType = tostring(f.assetType), intervalStart = todatetime(f.intervalStart),
+        suppliedKWh = toreal(f.suppliedKWh), batchId, requestId, ingestedAt = ingestion_time()
+}
+
+.create-or-alter function with (folder = 'ingest', docstring = 'RawIngest customers messages, one row per snapshot part') RouteCustomerSnapshots() {
+    RawIngest
+    | where dataType == 'customers'
+    | project snapshotId, partNumber, partCount, snapshotAt, hesId, schemaVersion, customers, requestId, ingestedAt = ingestion_time()
+}
+
+.alter table Readings policy update @'[{"IsEnabled": true, "Source": "RawIngest", "Query": "RouteReadings()", "IsTransactional": false, "PropagateIngestionProperties": false}]'
+
+.alter table MeterEvents policy update @'[{"IsEnabled": true, "Source": "RawIngest", "Query": "RouteEvents()", "IsTransactional": false, "PropagateIngestionProperties": false}]'
+
+.alter table FeederReadings policy update @'[{"IsEnabled": true, "Source": "RawIngest", "Query": "RouteFeederReadings()", "IsTransactional": false, "PropagateIngestionProperties": false}]'
+
+.alter table CustomerSnapshots policy update @'[{"IsEnabled": true, "Source": "RawIngest", "Query": "RouteCustomerSnapshots()", "IsTransactional": false, "PropagateIngestionProperties": false}]'
+
+// Retention for the demo (design doc 7.4.3: 120 days). The definition API accepts only ".alter table ... policy".
+.alter table RawIngest policy retention @'{"SoftDeletePeriod": "120.00:00:00", "Recoverability": "Enabled"}'
+.alter table Readings policy retention @'{"SoftDeletePeriod": "120.00:00:00", "Recoverability": "Enabled"}'
+.alter table MeterEvents policy retention @'{"SoftDeletePeriod": "120.00:00:00", "Recoverability": "Enabled"}'
+.alter table FeederReadings policy retention @'{"SoftDeletePeriod": "120.00:00:00", "Recoverability": "Enabled"}'
+.alter table CustomerSnapshots policy retention @'{"SoftDeletePeriod": "120.00:00:00", "Recoverability": "Enabled"}'
+
+// OneLake availability of the Bronze tables is not accepted in a definition script; see OneLake.kql.
+
+// ==== Alerts (T-20; design doc 7.4.3 AQ-01..AQ-04 and 7.4.6; 04 D-33, D-66 (f), D-67 (a)) ====
+// The Activator act_ama17 runs one query per rule on a fixed interval (AQ-01..AQ-03 every minute, AQ-04 every 5 minutes):
+//   let e = AlertWindowEnd(1m); AlertOutage(e - 1m, e)
+// Each query returns only the alerts whose condition became true in the last complete wall-clock window of ingestion
+// (state change), so a rule fires once per episode, AQ-03 once per window, and at most a few rows per window (the
+// Activator starts at most about 10 Fabric items per minute; its limit is 50 per user). Durations of the data (15
+// minutes, 24 hours, 28 days) are measured on the data clock of the rows, never with ago(), because accelerated mode
+// runs ahead of the wall clock (03 D-10). ingestion_time() places a row in a window. The *On functions hold the logic
+// over tabular inputs (tested with datatables in tests/integration/fabric); the wrappers bind them to the tables.
+// Output of every alert function: rule, agent, trigger, route, alertKey (the correlationId of the launch), target (C3
+// target as JSON text), dataTime (ISO 8601 UTC text, the data clock of the alert), meters.
+
+.create-or-alter function with (folder = 'alerts', docstring = 'Meter to customer, transformer and feeder from the latest complete customer snapshot (I-04)') MeterTopology() {
+    let snap = CustomerSnapshots
+        | summarize parts = dcount(partNumber), partCount = max(partCount), at = max(snapshotAt) by snapshotId
+        | where parts == partCount
+        | top 1 by at desc
+        | project snapshotId;
+    CustomerSnapshots
+    | where snapshotId in (snap)
+    | mv-expand c = customers
+    | project meterId = tostring(c.meterId), customerId = tostring(c.customerId), transformerId = tostring(c.transformerId),
+        feederId = tostring(c.feederId), paymentType = tostring(c.paymentType)
+    | summarize customerId = take_any(customerId), transformerId = take_any(transformerId), feederId = take_any(feederId),
+        paymentType = take_any(paymentType) by meterId
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'Data clock: end of the latest 15-minute interval received') DataNow() {
+    toscalar(Readings | summarize max(intervalStart)) + 15m
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'End of the last complete wall-clock window of ingestion; the lag lets late commits settle') AlertWindowEnd(step: timespan, lag: timespan = 30s) {
+    bin(now() - lag, step)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'ISO 8601 UTC text of a datetime, seconds precision (the C3 dataTime)') IsoUtc(t: datetime) {
+    strcat(format_datetime(t, 'yyyy-MM-dd'), 'T', format_datetime(t, 'HH:mm:ss'), 'Z')
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-01 outage cluster: a transformer reaches 2 meters with POWER_OUTAGE within 15 data minutes in this window') AlertOutageOn(events: (meterId: string, occurredAt: datetime, eventType: string, it: datetime), topology: (meterId: string, transformerId: string), windowStart: datetime, windowEnd: datetime, maxRows: int = 3) {
+    let outages = events
+        | where eventType == 'POWER_OUTAGE' and it < windowEnd
+        | join kind=inner (topology | project meterId, transformerId) on meterId
+        | project meterId, transformerId, occurredAt, it;
+    outages
+    | where it >= windowStart
+    | summarize at = max(occurredAt) by transformerId
+    | join kind=inner (outages) on transformerId
+    | where occurredAt > at - 15m and occurredAt <= at
+    | summarize meters = dcount(meterId), metersBefore = dcountif(meterId, it < windowStart), startedAt = min(occurredAt) by transformerId, at
+    | where meters >= 2 and metersBefore < 2
+    | top maxRows by meters desc
+    | project rule = 'AQ-01', agent = 'A-04', trigger = 'alert', route = 'runs',
+        alertKey = strcat('AQ-01-', transformerId, '-', format_datetime(startedAt, 'yyyyMMddHHmm')),
+        target = strcat('{"assetId":"', transformerId, '"}'), dataTime = IsoUtc(at), meters = tolong(meters)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-02 tamper event of a meter with no tamper event in the 15 data minutes before') AlertTamperOn(events: (meterId: string, occurredAt: datetime, eventType: string, it: datetime), windowStart: datetime, windowEnd: datetime, maxRows: int = 3) {
+    let tamper = events | where eventType in ('COVER_OPEN', 'MAGNETIC_TAMPER') and it < windowEnd;
+    tamper
+    | where it >= windowStart
+    | summarize arg_min(occurredAt, eventType) by meterId
+    | join kind=leftouter (tamper | where it < windowStart | summarize prior = max(occurredAt) by meterId) on meterId
+    | where isnull(prior) or abs(occurredAt - prior) > 15m
+    | top maxRows by occurredAt asc
+    | project rule = 'AQ-02', agent = 'A-02', trigger = 'alert', route = 'runs',
+        alertKey = strcat('AQ-02-', meterId, '-', format_datetime(occurredAt, 'yyyyMMddHHmm')),
+        target = strcat('{"meterId":"', meterId, '"}'), dataTime = IsoUtc(occurredAt), meters = 1
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-03 low credit: one row per window when any meter balance falls to the threshold or below; the runner reads the meters (LowCreditNow)') AlertLowCreditOn(readings: (meterId: string, intervalStart: datetime, balance: real, it: datetime), windowStart: datetime, windowEnd: datetime, threshold: real = 100.0) {
+    let r = readings | where isnotnull(balance) and it < windowEnd;
+    r
+    | where it >= windowStart
+    | summarize arg_max(intervalStart, balance) by meterId
+    | where balance <= threshold
+    | join kind=leftouter (r | where it < windowStart | summarize arg_max(intervalStart, balance) by meterId | project meterId, prev = balance) on meterId
+    | where isnull(prev) or prev > threshold
+    | summarize meters = dcount(meterId), at = max(intervalStart) + 15m
+    | where meters > 0
+    | project rule = 'AQ-03', agent = 'A-03', trigger = 'alert', route = 'window',
+        alertKey = strcat('AQ-03-', format_datetime(windowStart, 'yyyyMMddHHmm')), target = '{}', dataTime = IsoUtc(at), meters = tolong(meters)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-04 consumption drop: the last 24 data hours fall below 40% of the same hours over the 28 days before') AlertConsumptionDropOn(readings: (meterId: string, intervalStart: datetime, importKWh: real, it: datetime), windowStart: datetime, windowEnd: datetime, maxRatio: real = 0.4, maxRows: int = 3) {
+    let r = readings | where it < windowEnd;
+    let nowEnd = toscalar(r | summarize max(intervalStart)) + 15m;
+    let prevEnd = toscalar(r | where it < windowStart | summarize max(intervalStart)) + 15m;
+    let base = r
+        | where intervalStart >= nowEnd - 29d and intervalStart < nowEnd - 1d
+        | summarize baseKWh = avg(importKWh) by meterId, hour = hourofday(intervalStart);
+    let ratioAt = (endAt: datetime) {
+        r
+        | where intervalStart >= endAt - 1d and intervalStart < endAt
+        | summarize recentKWh = avg(importKWh) by meterId, hour = hourofday(intervalStart)
+        | join kind=inner (base) on meterId, hour
+        | summarize ratio = sum(recentKWh) / sum(baseKWh), hours = count() by meterId
+        | where hours >= 20
+    };
+    ratioAt(nowEnd)
+    | where ratio < maxRatio and nowEnd > prevEnd
+    | join kind=leftouter (ratioAt(prevEnd) | project meterId, prevRatio = ratio) on meterId
+    | where isnull(prevRatio) or prevRatio >= maxRatio
+    | top maxRows by ratio asc
+    | project rule = 'AQ-04', agent = 'A-02', trigger = 'alert', route = 'runs',
+        alertKey = strcat('AQ-04-', meterId, '-', format_datetime(nowEnd, 'yyyyMMddHHmm')),
+        target = strcat('{"meterId":"', meterId, '"}'), dataTime = IsoUtc(nowEnd), meters = 1
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-01 on the Eventhouse tables (Activator query)') AlertOutage(windowStart: datetime, windowEnd: datetime) {
+    AlertOutageOn((MeterEvents | where ingestion_time() > windowStart - 1d | extend it = ingestion_time() | project meterId, occurredAt, eventType, it),
+        (MeterTopology() | project meterId, transformerId), windowStart, windowEnd)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-02 on the Eventhouse tables (Activator query)') AlertTamper(windowStart: datetime, windowEnd: datetime) {
+    AlertTamperOn((MeterEvents | where ingestion_time() > windowStart - 1d | extend it = ingestion_time() | project meterId, occurredAt, eventType, it),
+        windowStart, windowEnd)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-03 on the Eventhouse tables (Activator query)') AlertLowCredit(windowStart: datetime, windowEnd: datetime) {
+    AlertLowCreditOn((Readings | where ingestion_time() > windowStart - 1d and isnotnull(balance) | extend it = ingestion_time() | project meterId, intervalStart, balance, it),
+        windowStart, windowEnd)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-04 on the Eventhouse tables (Activator query)') AlertConsumptionDrop(windowStart: datetime, windowEnd: datetime) {
+    AlertConsumptionDropOn((Readings | extend it = ingestion_time() | project meterId, intervalStart, importKWh, it), windowStart, windowEnd)
+}
+
+.create-or-alter function with (folder = 'alerts', docstring = 'AQ-03 targets for the runner: prepaid meters whose latest balance is at the threshold or below (data clock)') LowCreditNow(threshold: real = 100.0) {
+    let nowEnd = DataNow();
+    Readings
+    | where intervalStart >= nowEnd - 1d and isnotnull(balance)
+    | summarize arg_max(intervalStart, balance) by meterId
+    | where balance <= threshold
+    | project meterId, balance, balanceAt = IsoUtc(intervalStart)
+}

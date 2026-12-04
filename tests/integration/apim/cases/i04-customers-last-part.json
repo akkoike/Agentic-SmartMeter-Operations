@@ -1,0 +1,76 @@
+{
+  "dataType": "customers",
+  "snapshotId": "MDMS-JW-20261102-SNAP",
+  "partNumber": 4,
+  "partCount": 4,
+  "hesId": "MOCK-HES-JW",
+  "snapshotAt": "2026-11-02T18:30:00Z",
+  "schemaVersion": "1.1",
+  "customers": [
+    {
+      "customerId": "CUS-A1B951",
+      "meterId": "MTR-1951",
+      "transformerId": "TR-40",
+      "feederId": "FD-04",
+      "paymentType": "POSTPAID",
+      "tariffCode": "RES-POST-1",
+      "vulnerableFlag": false,
+      "consent": [
+        {
+          "type": "NOTIFICATION_CHANNEL",
+          "legalBasis": "CONSENT",
+          "purpose": "billing notice by SMS",
+          "grantedOn": "2025-04-01",
+          "expiresOn": null,
+          "withdrawnOn": null
+        }
+      ],
+      "preferredLanguage": "ja",
+      "timeZone": "Asia/Kolkata",
+      "arrearsAmount": 0.00,
+      "lastNoticeAt": null,
+      "billingHistory": [
+        {
+          "billingPeriod": "2026-10",
+          "billedKWh": 48.20,
+          "billedAmount": 337.40,
+          "dueDate": "2026-11-15",
+          "paidAmount": 337.40,
+          "daysPastDue": 0
+        },
+        {
+          "billingPeriod": "2026-09",
+          "billedKWh": 51.00,
+          "billedAmount": 357.00,
+          "dueDate": "2026-10-15",
+          "paidAmount": 357.00,
+          "daysPastDue": 0
+        }
+      ]
+    },
+    {
+      "customerId": "CUS-E5F200",
+      "meterId": "MTR-2000",
+      "transformerId": "TR-40",
+      "feederId": "FD-04",
+      "paymentType": "PREPAID",
+      "tariffCode": "RES-PRE-1",
+      "vulnerableFlag": false,
+      "consent": [
+        {
+          "type": "PREPAID_CHOICE",
+          "legalBasis": "CONSENT",
+          "purpose": "prepaid metering",
+          "grantedOn": "2026-04-01",
+          "expiresOn": "2027-03-31",
+          "withdrawnOn": null
+        }
+      ],
+      "preferredLanguage": "hi",
+      "timeZone": "Asia/Kolkata",
+      "arrearsAmount": 0.00,
+      "lastNoticeAt": null,
+      "billingHistory": []
+    }
+  ]
+}

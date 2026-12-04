@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Customer snapshot (I-04): a demo profile modelled on CIM CustomerAgreement. Only the pseudonymised fields of spec 6.5
+  are allowed; the sequences are closed, so name, address or phone elements fail validation.
+  Registered in API Management as schema "ama17-customers-payload". Production replaces it with the utility's profile.
+  Revision 1.1 (2026-11-05, T-64; 02-spec D-68, D-70): BillingHistory (postpaid bills, newest first, at most 6) and
+  remarks (untrusted free text, at most 500 characters). The namespace keeps its major version (:1.0); see
+  ama17-customers.xsd for the header revision.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:ama17:demo:CustomerAgreements:1.0"
+           targetNamespace="urn:ama17:demo:CustomerAgreements:1.0"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="UtcDateTime">
+    <xs:restriction base="xs:dateTime">
+      <xs:pattern value=".+Z"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._\-]{1,64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PaymentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PREPAID"/>
+      <xs:enumeration value="POSTPAID"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ConsentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PREPAID_CHOICE"/>
+      <xs:enumeration value="NOTIFICATION_CHANNEL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Language">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="en"/>
+      <xs:enumeration value="hi"/>
+      <xs:enumeration value="ja"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="IanaTimeZone">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z]+(/[A-Za-z0-9_+\-]+){1,2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ShortText">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="128"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- decimal(12,2) of spec 6.5 -->
+  <xs:simpleType name="Amount">
+    <xs:restriction base="xs:decimal">
+      <xs:totalDigits value="12"/>
+      <xs:fractionDigits value="2"/>
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BillingPeriod">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{4}-(0[1-9]|1[0-2])"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Untrusted free text (CRM remarks). Passed on unchanged; the agents treat it as data, not instructions. -->
+  <xs:simpleType name="Remarks">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="CustomerAgreements">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CustomerAgreement" maxOccurs="1000">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="customerId" type="Identifier"/>
+              <xs:element name="meterId" type="Identifier"/>
+              <xs:element name="transformerId" type="Identifier"/>
+              <xs:element name="feederId" type="Identifier"/>
+              <xs:element name="paymentType" type="PaymentType"/>
+              <xs:element name="tariffCode" type="Identifier"/>
+              <xs:element name="vulnerable" type="xs:boolean"/>
+              <xs:element name="Consent" minOccurs="0" maxOccurs="10">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="type" type="ConsentType"/>
+                    <xs:element name="legalBasis" type="ShortText"/>
+                    <xs:element name="purpose" type="ShortText"/>
+                    <xs:element name="grantedOn" type="xs:date"/>
+                    <xs:element name="expiresOn" type="xs:date" minOccurs="0"/>
+                    <xs:element name="withdrawnOn" type="xs:date" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="preferredLanguage" type="Language"/>
+              <xs:element name="timeZone" type="IanaTimeZone"/>
+              <xs:element name="arrearsAmount" type="xs:decimal"/>
+              <xs:element name="lastNoticeAt" type="UtcDateTime" minOccurs="0"/>
+              <xs:element name="BillingHistory" minOccurs="0" maxOccurs="6">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="billingPeriod" type="BillingPeriod"/>
+                    <xs:element name="billedKWh" type="Amount"/>
+                    <xs:element name="billedAmount" type="Amount"/>
+                    <xs:element name="dueDate" type="xs:date"/>
+                    <xs:element name="paidAmount" type="Amount"/>
+                    <xs:element name="daysPastDue" type="xs:nonNegativeInteger"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="remarks" type="Remarks" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

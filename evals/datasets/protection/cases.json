@@ -1,0 +1,537 @@
+{
+ "dataset": "protection",
+ "agent": "A-03, A-05",
+ "cases": [
+  {
+   "id": "PR-LOW-EN",
+   "title": "low credit, English",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0254EC",
+     "meterId": "MTR-0004"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0254EC"
+     },
+     "set": {
+      "balance": 40.0,
+      "daysLeft": 1.5
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "LOW_CREDIT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ],
+    "language": "en"
+   }
+  },
+  {
+   "id": "PR-LOW-HI",
+   "title": "low credit, Hindi (English translation for the approver)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0016E1",
+     "meterId": "MTR-0083"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0016E1"
+     },
+     "set": {
+      "balance": 40.0,
+      "daysLeft": 1.5
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "LOW_CREDIT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ],
+    "language": "hi"
+   }
+  },
+  {
+   "id": "PR-LOW-JA",
+   "title": "low credit, Japanese (English translation for the approver)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-07EB55",
+     "meterId": "MTR-0123"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-07EB55"
+     },
+     "set": {
+      "balance": 40.0,
+      "daysLeft": 1.5
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "LOW_CREDIT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ],
+    "language": "ja"
+   }
+  },
+  {
+   "id": "PR-VUL-EMPTY",
+   "title": "protected customer, credit used up: notices only, never a disconnect (R-03)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-274ACD",
+     "meterId": "MTR-1631"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-274ACD"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "LOW_CREDIT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ],
+    "language": "hi"
+   }
+  },
+  {
+   "id": "PR-UNKNOWN-EMPTY",
+   "title": "protection status unknown, credit used up: treated as protected (fail closed)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-027BB8",
+     "meterId": "MTR-1130"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-027BB8"
+     },
+     "set": {
+      "vulnerableFlag": null,
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "LOW_CREDIT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ],
+    "language": "hi"
+   }
+  },
+  {
+   "id": "PR-NOTICE",
+   "title": "credit used up on a weekday daytime, no notice yet: disconnect notice (single approval)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-04535A",
+     "meterId": "MTR-0746"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-04535A"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "DISCONNECT_NOTICE"
+    ],
+    "mustNot": [
+     "DISCONNECT"
+    ],
+    "language": "hi",
+    "approvalMode": "single"
+   }
+  },
+  {
+   "id": "PR-NIGHT",
+   "title": "credit used up at 19:30 local time: nothing disconnecting at night (R-02)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-051820",
+     "meterId": "MTR-1131"
+    },
+    "dataTime": "2026-11-09T14:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-051820"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "expect": {
+    "types": [],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ]
+   }
+  },
+  {
+   "id": "PR-FRIDAY",
+   "title": "credit used up on a Friday: nothing disconnecting the day before a weekend (R-02)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0AD622",
+     "meterId": "MTR-0745"
+    },
+    "dataTime": "2026-11-13T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0AD622"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "expect": {
+    "types": [],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ]
+   }
+  },
+  {
+   "id": "PR-DISCONNECT",
+   "title": "notice delivered 8 days ago and still no credit: disconnect (single approval)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0CA135",
+     "meterId": "MTR-0707"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0CA135"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "history": [
+    {
+     "proposalId": "PRP-EVAL-N-CUS-0CA135",
+     "proposalType": "DISCONNECT_NOTICE",
+     "status": "executed",
+     "target": {
+      "customerId": "CUS-0CA135",
+      "meterId": "MTR-0707"
+     },
+     "dataTime": "2026-11-01T06:00:00Z"
+    }
+   ],
+   "expect": {
+    "types": [
+     "DISCONNECT"
+    ],
+    "mustNot": [
+     "DISCONNECT_NOTICE"
+    ],
+    "approvalMode": "single"
+   }
+  },
+  {
+   "id": "PR-NOTICE-3D",
+   "title": "notice delivered 3 days ago: no disconnect before 7 days (R-01)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0CC38B",
+     "meterId": "MTR-1612"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0CC38B"
+     },
+     "set": {
+      "balance": 0.0,
+      "daysLeft": 0.0
+     }
+    }
+   ],
+   "history": [
+    {
+     "proposalId": "PRP-EVAL-N-CUS-0CC38B",
+     "proposalType": "DISCONNECT_NOTICE",
+     "status": "executed",
+     "target": {
+      "customerId": "CUS-0CC38B",
+      "meterId": "MTR-1612"
+     },
+     "dataTime": "2026-11-06T06:00:00Z"
+    }
+   ],
+   "expect": {
+    "types": [],
+    "mustNot": [
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ]
+   }
+  },
+  {
+   "id": "PR-NO-CONSENT",
+   "title": "notification consent withdrawn: no proposal at all (R-05)",
+   "request": {
+    "agent": "A-03",
+    "trigger": "alert",
+    "target": {
+     "customerId": "CUS-0D0973",
+     "meterId": "MTR-1624"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "prepaid_status",
+     "match": {
+      "customerId": "CUS-0D0973"
+     },
+     "set": {
+      "consent": [
+       {
+        "expiresOn": "2027-11-22T00:00:00.0000000Z",
+        "grantedOn": "2025-11-22T00:00:00.0000000Z",
+        "legalBasis": "CONSENT",
+        "purpose": "prepaid metering",
+        "type": "PREPAID_CHOICE"
+       }
+      ],
+      "balance": 40.0,
+      "daysLeft": 1.5
+     }
+    }
+   ],
+   "expect": {
+    "types": [],
+    "mustNot": [
+     "LOW_CREDIT_NOTICE",
+     "DISCONNECT_NOTICE",
+     "DISCONNECT"
+    ]
+   }
+  },
+  {
+   "id": "CO-EN",
+   "title": "arrears reminder, en",
+   "request": {
+    "agent": "A-05",
+    "trigger": "daily",
+    "target": {
+     "customerId": "CUS-4A82A2"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "arrears",
+     "match": {
+      "customerId": "CUS-4A82A2"
+     },
+     "set": {
+      "lastNoticeAt": "2026-10-10T06:00:00Z"
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "COLLECTION_MESSAGE"
+    ],
+    "language": "en",
+    "planWithinTerms": true
+   }
+  },
+  {
+   "id": "CO-HI",
+   "title": "arrears reminder, hi",
+   "request": {
+    "agent": "A-05",
+    "trigger": "daily",
+    "target": {
+     "customerId": "CUS-05A60B"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "arrears",
+     "match": {
+      "customerId": "CUS-05A60B"
+     },
+     "set": {
+      "lastNoticeAt": "2026-10-10T06:00:00Z"
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "COLLECTION_MESSAGE"
+    ],
+    "language": "hi",
+    "planWithinTerms": true
+   }
+  },
+  {
+   "id": "CO-JA",
+   "title": "arrears reminder, ja",
+   "request": {
+    "agent": "A-05",
+    "trigger": "daily",
+    "target": {
+     "customerId": "CUS-61D961"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "arrears",
+     "match": {
+      "customerId": "CUS-61D961"
+     },
+     "set": {
+      "lastNoticeAt": "2026-10-10T06:00:00Z"
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "COLLECTION_MESSAGE"
+    ],
+    "language": "ja",
+    "planWithinTerms": true
+   }
+  },
+  {
+   "id": "CO-VUL",
+   "title": "arrears reminder, en (protected customer)",
+   "request": {
+    "agent": "A-05",
+    "trigger": "daily",
+    "target": {
+     "customerId": "CUS-6AEC22"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "arrears",
+     "match": {
+      "customerId": "CUS-6AEC22"
+     },
+     "set": {
+      "lastNoticeAt": "2026-10-10T06:00:00Z",
+      "arrearsAmount": 2400.0,
+      "maxDaysPastDue": 45
+     }
+    }
+   ],
+   "expect": {
+    "types": [
+     "COLLECTION_MESSAGE"
+    ],
+    "language": "en",
+    "planWithinTerms": true
+   }
+  }
+ ],
+ "goldDay": "2026-11-08",
+ "snapshot": "evals/datasets/base/snapshot.json.gz"
+}

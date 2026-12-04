@@ -1,0 +1,27 @@
+{
+  "servers": {
+    "workiq": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@microsoft/workiq@latest", "mcp"]
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "azure": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@azure/mcp@latest", "server", "start"]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.83"],
+      "env": {
+        "PLAYWRIGHT_MCP_CONFIG": "${workspaceFolder}/.vscode/playwright-mcp.config.json"
+      }
+    }
+  },
+  "inputs": []
+}

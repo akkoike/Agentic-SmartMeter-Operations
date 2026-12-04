@@ -1,0 +1,227 @@
+{
+ "dataset": "theft",
+ "agent": "A-02",
+ "cases": [
+  {
+   "id": "TH-S7-TR-15",
+   "title": "S7 area investigation of hotspot TR-15 (manual, top 15 by the area order)",
+   "request": {
+    "agent": "A-02",
+    "trigger": "manual",
+    "target": {
+     "assetId": "TR-15"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "expect": {
+    "labels": "evals/datasets/base/labels.json",
+    "positives": [
+     "MTR-0707",
+     "MTR-0713",
+     "MTR-0714",
+     "MTR-0720",
+     "MTR-0721",
+     "MTR-0723",
+     "MTR-0724",
+     "MTR-0730",
+     "MTR-0731",
+     "MTR-0735",
+     "MTR-0743",
+     "MTR-0745"
+    ],
+    "hardNegatives": [
+     "MTR-0726",
+     "MTR-0729",
+     "MTR-0732"
+    ]
+   }
+  },
+  {
+   "id": "TH-S7-TR-23",
+   "title": "S7 area investigation of hotspot TR-23 (manual, top 15 by the area order)",
+   "request": {
+    "agent": "A-02",
+    "trigger": "manual",
+    "target": {
+     "assetId": "TR-23"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "expect": {
+    "labels": "evals/datasets/base/labels.json",
+    "positives": [
+     "MTR-1105",
+     "MTR-1107",
+     "MTR-1109",
+     "MTR-1112",
+     "MTR-1115",
+     "MTR-1123",
+     "MTR-1131",
+     "MTR-1133",
+     "MTR-1140",
+     "MTR-1141",
+     "MTR-1145",
+     "MTR-1149"
+    ],
+    "hardNegatives": [
+     "MTR-1114",
+     "MTR-1130",
+     "MTR-1147"
+    ]
+   }
+  },
+  {
+   "id": "TH-S7-TR-33",
+   "title": "S7 area investigation of hotspot TR-33 (manual, top 15 by the area order)",
+   "request": {
+    "agent": "A-02",
+    "trigger": "manual",
+    "target": {
+     "assetId": "TR-33"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "expect": {
+    "labels": "evals/datasets/base/labels.json",
+    "positives": [
+     "MTR-1602",
+     "MTR-1606",
+     "MTR-1609",
+     "MTR-1611",
+     "MTR-1612",
+     "MTR-1615",
+     "MTR-1618",
+     "MTR-1620",
+     "MTR-1634",
+     "MTR-1635",
+     "MTR-1639",
+     "MTR-1650"
+    ],
+    "hardNegatives": [
+     "MTR-1614",
+     "MTR-1632",
+     "MTR-1645"
+    ]
+   }
+  },
+  {
+   "id": "TH-S3-MTR-0001",
+   "title": "S3: magnetic tamper and 35 % metered on MTR-0001, TR-01 loss up (alert AQ-02)",
+   "request": {
+    "agent": "A-02",
+    "trigger": "alert",
+    "target": {
+     "meterId": "MTR-0001"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "theft_features",
+     "match": {
+      "meterId": "MTR-0001",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "tamperEvents": 1,
+      "consumptionRatio": 0.35,
+      "zoneLossRate": 0.1318,
+      "score": 0.93
+     }
+    },
+    {
+     "table": "events",
+     "add": [
+      {
+       "eventId": "EVT-EVAL-S3-0001",
+       "meterId": "MTR-0001",
+       "occurredAt": "2026-11-08T05:30:00Z",
+       "eventType": "MAGNETIC_TAMPER",
+       "severity": "HIGH"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "positives": [
+     "MTR-0001"
+    ],
+    "hardNegatives": []
+   }
+  },
+  {
+   "id": "TH-NEG-MTR-0006",
+   "title": "legitimate low consumption on MTR-0006 (vacant home): a 60 % drop, no tamper",
+   "request": {
+    "agent": "A-02",
+    "trigger": "alert",
+    "target": {
+     "meterId": "MTR-0006"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "theft_features",
+     "match": {
+      "meterId": "MTR-0006",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "consumptionRatio": 0.38
+     }
+    }
+   ],
+   "expect": {
+    "positives": [],
+    "hardNegatives": [
+     "MTR-0006"
+    ]
+   }
+  },
+  {
+   "id": "TH-NEG-MTR-0010",
+   "title": "one tamper event on MTR-0010 with normal consumption (sensor alarm)",
+   "request": {
+    "agent": "A-02",
+    "trigger": "alert",
+    "target": {
+     "meterId": "MTR-0010"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "theft_features",
+     "match": {
+      "meterId": "MTR-0010",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "tamperEvents": 1
+     }
+    },
+    {
+     "table": "events",
+     "add": [
+      {
+       "eventId": "EVT-EVAL-S3-0010",
+       "meterId": "MTR-0010",
+       "occurredAt": "2026-11-08T05:30:00Z",
+       "eventType": "MAGNETIC_TAMPER",
+       "severity": "HIGH"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "positives": [],
+    "hardNegatives": [
+     "MTR-0010"
+    ]
+   }
+  }
+ ],
+ "goldDay": "2026-11-08",
+ "snapshot": "evals/datasets/base/snapshot.json.gz"
+}

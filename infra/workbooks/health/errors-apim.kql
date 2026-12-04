@@ -1,0 +1,8 @@
+// Requests that API Management answered with an error (health workbook, T-74). Log Analytics. 403 on the inbound API is
+// typically the client certificate (expired or not trusted), 400 a message that failed the XML schema check, 5xx a backend
+// problem. Requests without an API are callers that matched no API (for example scanners on the public endpoint).
+ApiManagementGatewayLogs
+| where ResponseCode >= 400 or isnotempty(LastErrorReason)
+| summarize requests = count(), lastSeen = max(TimeGenerated), reason = take_any(tostring(LastErrorReason))
+    by api = iff(isempty(ApiId), "(no API)", ApiId), operation = OperationId, responseCode = ResponseCode
+| order by lastSeen desc

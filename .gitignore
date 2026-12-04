@@ -1,0 +1,92 @@
+# ===== Secrets & credentials =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.publishsettings
+secrets.json
+local.settings.json
+appsettings.*.local.json
+*.secrets.*
+
+# ===== Azure / azd / IaC =====
+.azure/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+infra/**/main.json
+appendix/**/main.json
+
+# ===== Agent / local session artifacts =====
+.copilot/
+.github/hooks/logs/
+*.local.md
+evals/results/
+evals/**/*.log
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# ===== .NET =====
+bin/
+obj/
+*.user
+
+# ===== Logs & temp =====
+*.log
+*.tmp
+*.bak
+logs/
+tmp/
+
+# ===== Office temp files =====
+~$*
+
+# ===== OS / Editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+!.vscode/playwright-mcp.config.json
+.idea/
+
+# ===== Generated synthetic data (src/data; regenerate with python -m ama17_data) =====
+.data/
+
+# ===== Appendix avatar: operator-only grounding list (may name internal materials) =====
+appendix/avatar-qa/app/sources.private.json
+
+# ===== Playwright MCP output (portal snapshots contain subscription IDs) =====
+.playwright-mcp/
+# ===== Presentation videos (large files; may show account and subscription details) =====
+videos/
+
+# ===== Local environment settings (copy of environment.example.ps1 with your values) =====
+environment.local.ps1

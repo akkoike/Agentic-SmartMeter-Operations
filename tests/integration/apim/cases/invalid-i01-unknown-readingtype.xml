@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invalid: ReadingType "energy" is not in the demo ReadingType list. Expected: XSD failure, HTTP 400. -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>MeterReadings</Noun>
+    <Revision>1.0</Revision>
+    <Timestamp>2026-11-02T00:16:05Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>HES-JW-INVALID-0001</MessageID>
+  </Header>
+  <Payload>
+    <MeterReadings xmlns="http://iec.ch/TC57/2011/MeterReadings#">
+      <MeterReading>
+        <Meter><mRID>MTR-0001</mRID></Meter>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0.1825</value>
+          <ReadingType ref="energy"/>
+        </Readings>
+      </MeterReading>
+    </MeterReadings>
+  </Payload>
+</RequestMessage>

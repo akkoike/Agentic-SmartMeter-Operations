@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Request envelope for I-01 (meter readings) and I-03 (transformer/feeder readings): IEC 61968-100 RequestMessage
+  with a MeterReadings payload. Registered in API Management as schema "cim-meterreadings" (the schema-id used by
+  validate-content). The /schemas/<id> locations resolve to other schemas registered in the same instance.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/schema/message"
+           xmlns:mr="http://iec.ch/TC57/2011/MeterReadings#"
+           targetNamespace="http://iec.ch/TC57/2011/schema/message"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="/schemas/cim-message-header"/>
+  <xs:import namespace="http://iec.ch/TC57/2011/MeterReadings#" schemaLocation="/schemas/cim-meterreadings-payload"/>
+
+  <xs:element name="RequestMessage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Header" type="HeaderType"/>
+        <xs:element name="Payload">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ref="mr:MeterReadings"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,9 @@
+// Defender for Cloud recommendations (foundational CSPM, free) of the demo resource groups (T-38, FR-19). Azure Resource Graph.
+securityresources
+| where type == "microsoft.security/assessments"
+| extend resourceId = tolower(tostring(coalesce(properties.resourceDetails.Id, properties.resourceDetails.ResourceId)))
+| extend resourceGroup = tostring(split(resourceId, "/")[4])
+| where resourceGroup in~ ({{RESOURCE_GROUPS}})
+| extend state = tostring(properties.status.code), severity = tostring(properties.metadata.severity)
+| summarize recommendations = count() by resourceGroup, state, severity
+| order by resourceGroup asc, state asc, severity asc

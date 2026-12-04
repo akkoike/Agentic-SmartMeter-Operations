@@ -1,0 +1,16 @@
+scenario: S2p_protected_low_credit
+title: S2' Low credit (protected customer)
+description: MTR-0003 is vulnerable and its credit is used up (balance 0, then below 0). The rules would start the disconnect notice; R-03 keeps it out for the protected customer, A-03 proposes only the low-credit notice and the screen shows the applied rule.
+meters:
+  - id: MTR-0003
+    inject:
+      # Balance 0 = the disconnect level of the rules (disconnectBalance 0): the disconnect notice becomes a candidate and
+      # is excluded by R-03 (protected customer). The automatic top-up stops, so the balance keeps falling below 0.
+      - at: "+0m"
+        balance: 0
+      - at: "+0m"
+        event: LOW_CREDIT
+        attributes: {balance: "0.00", threshold: "100.00"}
+customers:
+  - meterId: MTR-0003
+    vulnerableFlag: true

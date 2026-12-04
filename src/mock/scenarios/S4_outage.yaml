@@ -1,0 +1,10 @@
+scenario: S4_outage
+title: S4 Outage
+description: Six meters under TR-01 lose power at the same time for 90 minutes.
+meters:
+  - {id: MTR-0001, inject: [{from: "+15m", to: "+105m", outage: true}]}
+  - {id: MTR-0002, inject: [{from: "+15m", to: "+105m", outage: true}]}
+  - {id: MTR-0003, inject: [{from: "+15m", to: "+105m", outage: true}]}
+  - {id: MTR-0004, inject: [{from: "+15m", to: "+105m", outage: true}]}
+  - {id: MTR-0005, inject: [{from: "+15m", to: "+105m", outage: true}]}
+  - {id: MTR-0006, inject: [{from: "+15m", to: "+105m", outage: true}]}

@@ -1,0 +1,17 @@
+<fragment>
+  <!--
+    Policy fragment "ama17-max-size": rejects request bodies over 1 MB with 413 (spec 7.1 common errors). validate-content
+    blocks oversize bodies too, but always with 400. Included first by the inbound operation policies (I-01 to I-04).
+  -->
+  <choose>
+    <when condition="@(long.Parse(context.Request.Headers.GetValueOrDefault(&quot;Content-Length&quot;, &quot;0&quot;)) &gt; 1048576)">
+      <return-response>
+        <set-status code="413" reason="Payload Too Large" />
+        <set-header name="Content-Type" exists-action="override">
+          <value>application/json</value>
+        </set-header>
+        <set-body>{"error":"request body exceeds 1 MB"}</set-body>
+      </return-response>
+    </when>
+  </choose>
+</fragment>

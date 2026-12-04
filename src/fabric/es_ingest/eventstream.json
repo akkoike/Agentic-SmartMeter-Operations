@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "name": "src-evh-ingest",
+      "type": "AzureEventHub",
+      "properties": {
+        "dataConnectionId": "{{connectionId}}",
+        "consumerGroupName": "{{consumerGroup}}",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "name": "dst-kqldb-rawingest",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "{{workspaceId}}",
+        "itemId": "{{kqlDatabaseId}}",
+        "databaseName": "{{kqlDatabaseId}}",
+        "tableName": "RawIngest",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_ingest-stream"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "name": "es_ingest-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "src-evh-ingest"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}

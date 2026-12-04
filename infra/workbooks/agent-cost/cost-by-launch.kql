@@ -1,0 +1,6 @@
+costLaunches
+| where runs > 0
+| project TimeGenerated, launchId, agent, trigger, runs, proposals, modelCalls, inputTokens, outputTokens, costUsd,
+    traceId = OperationId
+| order by TimeGenerated desc
+| take 200

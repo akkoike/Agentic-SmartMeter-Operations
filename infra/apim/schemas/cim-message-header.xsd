@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IEC 61968-100 message header (demo simplification). Shared by the request envelopes of I-01 to I-04.
+  Registered in API Management as schema "cim-message-header" and included by the envelopes as /schemas/cim-message-header.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/schema/message"
+           targetNamespace="http://iec.ch/TC57/2011/schema/message"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="UtcDateTime">
+    <xs:restriction base="xs:dateTime">
+      <xs:pattern value=".+Z"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._\-]{1,64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Verb">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="created"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Noun">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MeterReadings"/>
+      <xs:enumeration value="EndDeviceEvents"/>
+      <xs:enumeration value="CustomerAgreements"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Revision">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+\.[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="HeaderType">
+    <xs:sequence>
+      <xs:element name="Verb" type="Verb"/>
+      <xs:element name="Noun" type="Noun"/>
+      <xs:element name="Revision" type="Revision"/>
+      <xs:element name="Timestamp" type="UtcDateTime"/>
+      <xs:element name="Source" type="Identifier"/>
+      <xs:element name="MessageID" type="Identifier"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

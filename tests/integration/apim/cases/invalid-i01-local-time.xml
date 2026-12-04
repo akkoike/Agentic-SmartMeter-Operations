@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invalid: interval times without the UTC "Z" suffix (local time). Expected: XSD failure, HTTP 400. -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>MeterReadings</Noun>
+    <Revision>1.0</Revision>
+    <Timestamp>2026-11-02T00:16:05Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>HES-JW-INVALID-0002</MessageID>
+  </Header>
+  <Payload>
+    <MeterReadings xmlns="http://iec.ch/TC57/2011/MeterReadings#">
+      <MeterReading>
+        <Meter><mRID>MTR-0001</mRID></Meter>
+        <Readings>
+          <timePeriod><start>2026-11-02T05:30:00+05:30</start><end>2026-11-02T05:45:00+05:30</end></timePeriod>
+          <value>0.1825</value>
+          <ReadingType ref="importKWh"/>
+        </Readings>
+      </MeterReading>
+    </MeterReadings>
+  </Payload>
+</RequestMessage>

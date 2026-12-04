@@ -1,0 +1,5 @@
+// Bronze (T-62): OneLake availability (Delta) of the landing tables; the Lakehouse lh_ama17 reads them through the
+// shortcuts bronze_raw and bronze_customers. Run as management commands by 3e-fabric-items.ps1 after the definition
+// (the KQL database definition API does not accept mirroring policies). One command per line.
+.alter-merge table RawIngest policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)
+.alter-merge table CustomerSnapshots policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)

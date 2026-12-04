@@ -1,0 +1,35 @@
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #0f6cbd;
+  --border: #d0d7de;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background: var(--bg); color: var(--text); }
+header { padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
+h1 { margin: 0 0 4px; font-size: 1.4rem; }
+h2 { font-size: 1rem; margin: 16px 0 8px; }
+.notice { margin: 0; color: var(--muted); font-size: 0.9rem; }
+main { display: grid; grid-template-columns: minmax(360px, 1fr) minmax(320px, 420px); gap: 16px; padding: 16px 24px; }
+.stage, .side { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.avatar { aspect-ratio: 800 / 1080; max-height: 70vh; margin: 0 auto; background: #e9ecef; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.avatar video { width: 100%; height: 100%; object-fit: cover; }
+#placeholder { color: var(--muted); padding: 16px; text-align: center; }
+.controls { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+button { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-size: 0.95rem; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.secondary { background: #fff; color: var(--accent); }
+#status { color: var(--muted); font-size: 0.9rem; }
+label { font-size: 0.9rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.9rem; }
+#log { list-style: none; padding: 0; margin: 0; max-height: 45vh; overflow-y: auto; }
+#log li { padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; line-height: 1.5; }
+#log li.user { background: #eef4fb; }
+#log li.assistant { background: #f3f3f3; }
+#log li.error { background: #fdecea; color: #8a1c13; }
+#log li.system { background: #fff8e1; }
+#log li .who { display: block; font-size: 0.75rem; color: var(--muted); }
+#sources { padding-left: 18px; color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }

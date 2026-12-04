@@ -1,0 +1,49 @@
+<!--
+  API-level policy of "ama17-proposals" (I-05 GET /v1/proposals, I-06 POST /v1/proposals/{id}/ack; T-29).
+  Same entry rules as the ingest API (F-301, F-302): source IP allow-list (mock-nat-ip), the pinned client certificate
+  of the mock HES (mock-hes-client-thumbprint, 3c-mtls.ps1), subscription key (API/product settings), 60 calls per
+  minute per subscription (shared counter with the ingest API), X-Request-Id required.
+  Forwarding: the proposal API (Functions, private endpoint only) through the VNet with its function key from Key Vault
+  (named value propapi-apim-key, a Key Vault reference; 04 D-47). The subscription key never reaches the backend.
+-->
+<policies>
+  <inbound>
+    <base />
+    <ip-filter action="allow">
+      <address>{{mock-nat-ip}}</address>
+    </ip-filter>
+    <validate-client-certificate validate-revocation="false" validate-trust="false" validate-not-before="true" validate-not-after="true" ignore-error="false">
+      <identities>
+        <identity thumbprint="{{mock-hes-client-thumbprint}}" />
+      </identities>
+    </validate-client-certificate>
+    <rate-limit-by-key calls="60" renewal-period="60" counter-key="@(context.Subscription.Id)" />
+    <choose>
+      <when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault(&quot;X-Request-Id&quot;, &quot;&quot;)))">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"X-Request-Id header is required"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-header name="x-functions-key" exists-action="override">
+      <value>{{propapi-apim-key}}</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <set-header name="X-Request-Id" exists-action="override">
+      <value>@(context.Request.Headers.GetValueOrDefault("X-Request-Id", ""))</value>
+    </set-header>
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

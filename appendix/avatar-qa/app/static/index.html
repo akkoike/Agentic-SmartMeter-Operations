@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMA-17 Guide Avatar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AMA-17 Guide Avatar</h1>
+    <p class="notice">You are talking to an <strong>AI avatar</strong>. Answers come from the project documents and may contain mistakes. All data in the demo is synthetic.</p>
+  </header>
+  <main>
+    <section class="stage">
+      <div id="avatar" class="avatar"><p id="placeholder">Press <strong>Start</strong> to meet the avatar.</p></div>
+      <div class="controls">
+        <label>Avatar <select id="avatarSelect" disabled></select></label>
+        <label>Voice <select id="voiceSelect" disabled></select></label>
+      </div>
+      <div class="controls">
+        <button id="start" disabled>Start</button>
+        <button id="mic" disabled>Mute mic</button>
+        <button id="stop" disabled>End</button>
+        <button id="download" disabled title="Download the questions and answers of the last session (Start to End)">Download conversation</button>
+        <span id="status" role="status">Idle</span>
+      </div>
+    </section>
+    <section class="side">
+      <h2>Conversation</h2>
+      <ol id="log" aria-live="polite"></ol>
+      <h2>Documents used</h2>
+      <ul id="sources"></ul>
+    </section>
+  </main>
+  <script src="transcript.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

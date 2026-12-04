@@ -1,0 +1,125 @@
+<!--
+  I-04 POST /v1/customers: validate the customer snapshot XML (schema ama17-customers; it rejects name, address and
+  phone), check partNumber <= partCount, then map each CustomerAgreement to the JSON of spec 6.5 (7.3). Optional values
+  become JSON null, except remarks: it is passed on unchanged as a string and left out when absent or empty, the same
+  as the generator (ama17_data Customer.transport). billingHistory is always an array (empty for prepaid).
+-->
+<policies>
+  <inbound>
+    <base />
+    <include-fragment fragment-id="ama17-max-size" />
+    <validate-content unspecified-content-type-action="prevent" max-size="1048576" size-exceeded-action="prevent" errors-variable-name="schemaErrors">
+      <content type="application/xml" validate-as="xml" schema-id="ama17-customers" action="prevent" />
+    </validate-content>
+    <!-- Attribute expressions cannot contain generics, so the part check is computed in an element value. -->
+    <set-header name="X-Ama17-Parts" exists-action="override">
+      <value>@{
+        var header = context.Request.Body.As<XDocument>(preserveContent: true).Root.Element(XName.Get("Header", "http://iec.ch/TC57/2011/schema/message"));
+        var partNumber = 0;
+        var partCount = 0;
+        foreach (var property in header.Elements(XName.Get("Property", "http://iec.ch/TC57/2011/schema/message"))) {
+          var name = (string)property.Element(XName.Get("Name", "http://iec.ch/TC57/2011/schema/message"));
+          var value = (int)property.Element(XName.Get("Value", "http://iec.ch/TC57/2011/schema/message"));
+          if (name == "partNumber") { partNumber = value; }
+          if (name == "partCount") { partCount = value; }
+        }
+        return partNumber >= 1 && partNumber <= partCount ? "ok" : "bad";
+      }</value>
+    </set-header>
+    <choose>
+      <when condition="@(context.Request.Headers.GetValueOrDefault(&quot;X-Ama17-Parts&quot;, &quot;&quot;) != &quot;ok&quot;)">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"partNumber must be between 1 and partCount"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <set-header name="X-Ama17-Parts" exists-action="delete" />
+    <set-body>@{
+      var doc = context.Request.Body.As<XDocument>(preserveContent: false);
+      XNamespace m = "http://iec.ch/TC57/2011/schema/message";
+      XNamespace c = "urn:ama17:demo:CustomerAgreements:1.0";
+      var header = doc.Root.Element(m + "Header");
+      var partNumber = 0;
+      var partCount = 0;
+      foreach (var property in header.Elements(m + "Property")) {
+        var name = (string)property.Element(m + "Name");
+        if (name == "partNumber") { partNumber = (int)property.Element(m + "Value"); }
+        if (name == "partCount") { partCount = (int)property.Element(m + "Value"); }
+      }
+      var customers = new JArray();
+      foreach (var agreement in doc.Descendants(c + "CustomerAgreement")) {
+        var row = new JObject();
+        row["customerId"] = (string)agreement.Element(c + "customerId");
+        row["meterId"] = (string)agreement.Element(c + "meterId");
+        row["transformerId"] = (string)agreement.Element(c + "transformerId");
+        row["feederId"] = (string)agreement.Element(c + "feederId");
+        row["paymentType"] = (string)agreement.Element(c + "paymentType");
+        row["tariffCode"] = (string)agreement.Element(c + "tariffCode");
+        row["vulnerableFlag"] = (bool)agreement.Element(c + "vulnerable");
+        var consent = new JArray();
+        foreach (var item in agreement.Elements(c + "Consent")) {
+          var entry = new JObject();
+          entry["type"] = (string)item.Element(c + "type");
+          entry["legalBasis"] = (string)item.Element(c + "legalBasis");
+          entry["purpose"] = (string)item.Element(c + "purpose");
+          entry["grantedOn"] = (string)item.Element(c + "grantedOn");
+          entry["expiresOn"] = (string)item.Element(c + "expiresOn");
+          entry["withdrawnOn"] = (string)item.Element(c + "withdrawnOn");
+          consent.Add(entry);
+        }
+        row["consent"] = consent;
+        row["preferredLanguage"] = (string)agreement.Element(c + "preferredLanguage");
+        row["timeZone"] = (string)agreement.Element(c + "timeZone");
+        row["arrearsAmount"] = (decimal)agreement.Element(c + "arrearsAmount");
+        row["lastNoticeAt"] = (string)agreement.Element(c + "lastNoticeAt");
+        var billingHistory = new JArray();
+        foreach (var bill in agreement.Elements(c + "BillingHistory")) {
+          var entry = new JObject();
+          entry["billingPeriod"] = (string)bill.Element(c + "billingPeriod");
+          entry["billedKWh"] = (decimal)bill.Element(c + "billedKWh");
+          entry["billedAmount"] = (decimal)bill.Element(c + "billedAmount");
+          entry["dueDate"] = (string)bill.Element(c + "dueDate");
+          entry["paidAmount"] = (decimal)bill.Element(c + "paidAmount");
+          entry["daysPastDue"] = (int)bill.Element(c + "daysPastDue");
+          billingHistory.Add(entry);
+        }
+        row["billingHistory"] = billingHistory;
+        var remarks = (string)agreement.Element(c + "remarks");
+        if (!string.IsNullOrEmpty(remarks)) {
+          row["remarks"] = remarks;
+        }
+        customers.Add(row);
+      }
+      var result = new JObject();
+      result["dataType"] = "customers";
+      result["requestId"] = (string)context.Variables.GetValueOrDefault("requestId", "");
+      result["snapshotId"] = (string)header.Element(m + "MessageID");
+      result["partNumber"] = partNumber;
+      result["partCount"] = partCount;
+      result["hesId"] = (string)header.Element(m + "Source");
+      result["snapshotAt"] = (string)header.Element(m + "Timestamp");
+      result["schemaVersion"] = (string)header.Element(m + "Revision");
+      result["customers"] = customers;
+      return result.ToString(Newtonsoft.Json.Formatting.None);
+    }</set-body>
+    <set-header name="Content-Type" exists-action="override">
+      <value>application/atom+xml;type=entry;charset=utf-8</value>
+    </set-header>
+    <set-header name="dataType" exists-action="override">
+      <value>customers</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

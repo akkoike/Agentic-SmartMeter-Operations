@@ -1,0 +1,62 @@
+{
+  "version": "2026-11-29.1",
+  "description": "Review screen permissions (04 D-86): seven Entra ID app roles, page x role permissions, proposal type -> approver role, S7 launch and the settings scopes. Read by the review screen (src/review) and the proposal API (src/propapi); packaged into both as config/roles.json by infra/scripts/postdeploy/3b-app-code.ps1. Change it only through the repository and an approved deployment.",
+  "roles": {
+    "ControlRoom.Approver": { "letter": "A", "label": "Control room" },
+    "HeadEnd.Operator": { "letter": "B", "label": "Head-end operations" },
+    "Field.Dispatcher": { "letter": "C", "label": "Field office" },
+    "EnergyAudit.Approver": { "letter": "D", "label": "Energy audit" },
+    "Vigilance.Approver": { "letter": "E", "label": "Vigilance" },
+    "Collections.Approver": { "letter": "F", "label": "Collections" },
+    "ConsumerProtection.Admin": { "letter": "G", "label": "Consumer protection" }
+  },
+  "pages": {
+    "energy": {
+      "agent": "A-01",
+      "title": "Energy reconciliation",
+      "view": ["ControlRoom.Approver", "HeadEnd.Operator", "EnergyAudit.Approver", "Vigilance.Approver"],
+      "approve": ["EnergyAudit.Approver"]
+    },
+    "theft": {
+      "agent": "A-02",
+      "title": "Theft detection",
+      "view": ["HeadEnd.Operator", "Field.Dispatcher", "EnergyAudit.Approver", "Vigilance.Approver", "ConsumerProtection.Admin"],
+      "approve": ["Vigilance.Approver"]
+    },
+    "prepaid": {
+      "agent": "A-03",
+      "title": "Prepaid accounts",
+      "view": ["ControlRoom.Approver", "HeadEnd.Operator", "Field.Dispatcher", "Collections.Approver", "ConsumerProtection.Admin"],
+      "approve": ["HeadEnd.Operator"],
+      "handoff": "Hand-off for execution"
+    },
+    "outage": {
+      "agent": "A-04",
+      "title": "Outages and dispatch",
+      "view": ["ControlRoom.Approver", "HeadEnd.Operator", "Field.Dispatcher"],
+      "approve": ["ControlRoom.Approver"],
+      "handoff": "Hand-off to dispatch"
+    },
+    "collections": {
+      "agent": "A-05",
+      "title": "Collections",
+      "view": ["Collections.Approver", "ConsumerProtection.Admin"],
+      "approve": ["Collections.Approver"]
+    }
+  },
+  "approverByType": {
+    "LOSS_INVESTIGATION": "EnergyAudit.Approver",
+    "THEFT_CASE_CANDIDATE": "Vigilance.Approver",
+    "LOW_CREDIT_NOTICE": "HeadEnd.Operator",
+    "DISCONNECT_NOTICE": "HeadEnd.Operator",
+    "DISCONNECT": "HeadEnd.Operator",
+    "RECONNECT": "HeadEnd.Operator",
+    "OUTAGE_DISPATCH": "ControlRoom.Approver",
+    "COLLECTION_MESSAGE": "Collections.Approver"
+  },
+  "s7Launch": ["Vigilance.Approver"],
+  "settings": {
+    "EnergyAudit.Approver": "reconciliation",
+    "ConsumerProtection.Admin": "protection"
+  }
+}
