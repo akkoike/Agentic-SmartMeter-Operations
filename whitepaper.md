@@ -1,5 +1,5 @@
 ---
-title: "Code calculates, AI explains, people decide, the field executes" — A boundary pattern for designing agent authority in regulated operations
+title: '"Code calculates, AI explains, people decide, the field executes" — A boundary pattern for designing agent authority in regulated operations'
 language: en
 updated: 2026-11-24
 scope: The demo environment for Azure Master Architect capstone theme 17 (Agentic Loss Reduction and Smart Meter Operations for a Power Distribution Utility), and how it applies to production
