@@ -111,6 +111,7 @@ The allowed IP address must be the source address that Azure sees. On a corporat
 | Document | Content |
 |---|---|
 | [SETUP-AND-DEPLOYMENT.md](SETUP-AND-DEPLOYMENT.md) | Setup and deployment guide |
+| [whitepaper.md](whitepaper.md) | Whitepaper: the Bounded Agency pattern ("code calculates, AI explains, people decide, the field executes"), with the evidence, trade-offs and lessons learned |
 | [appendix/QA.md](appendix/QA.md) | 67 anticipated questions and answers about the demo architecture, in 16 categories |
 | [SECURITY.md](SECURITY.md) | Security policy and how to report a vulnerability |
 | [specs/001-loss-reduction/](specs/001-loss-reduction/) | The 8-step design: problem, specification, specification analysis, architecture review, plan, tasks, evaluation, governance |
