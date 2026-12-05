@@ -551,7 +551,7 @@ def create_app(proposals, decisions, access: Access | None = None,
         # Nothing selected may be approved in bulk (L2 such as the S7 theft candidates, disconnect notices, disconnections):
         # the whole request is refused, as the proposal API does (403).
         return page("Bulk approval", f'<div class="card"><table class="list"><tr><th>Proposal</th><th>Result</th></tr>{rows}</table>'
-                    f'<p><a href="/{quote(page_key)}#group-{quote(group)}">Back to the suggestions</a></p></div>', user,
+                    f'<p><a href="{escape(f"/{quote(page_key)}#group-{quote(group)}")}">Back to the suggestions</a></p></div>', user,
                     403 if refused else 200, active=page_key)
 
     # ---- high-loss areas and the S7 investigation on /theft (T-68; D-86 (a)(c)) ----------------------------------------

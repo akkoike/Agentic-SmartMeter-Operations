@@ -166,8 +166,16 @@ function checkTemplateDeploy(tokens, cwd, label, opts = {}) {
 function azdInfraDir(cwd) {
   const yml = path.join(cwd, 'azure.yaml');
   const text = fs.existsSync(yml) ? fs.readFileSync(yml, 'utf8') : '';
-  const m = text.match(/^infra:\s*\r?\n(?:[ \t]+.*\r?\n)*?[ \t]+path:\s*["']?([^"'\s]+)/m);
-  return path.resolve(cwd, m ? m[1] : 'infra');
+  // Read the indented block under "infra:" line by line (a single regex here backtracks badly, CodeQL js/redos).
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^infra:[ \t]*$/.test(l));
+  let dir;
+  for (const line of start < 0 ? [] : lines.slice(start + 1)) {
+    if (!/^[ \t]/.test(line)) break;
+    const m = line.match(/^[ \t]+path:[ \t]*["']?([^"'\s]+)/);
+    if (m) { dir = m[1]; break; }
+  }
+  return path.resolve(cwd, dir || 'infra');
 }
 
 // opts.tagContext: extra text (e.g. the whole script) where a tag variable may be defined.
