@@ -1,0 +1,70 @@
+<!--
+  API-level policy of "ama17-ingest" (I-01 to I-04). Runs before every operation policy (<base />).
+  Authentication (F-301): source IP allow-list, the pinned client certificate of the mock HES (named value
+  mock-hes-client-thumbprint, kept in sync by infra/scripts/postdeploy/3c-mtls.ps1), subscription key (enforced by the
+  API/product settings). v2 tiers cannot trust a custom root CA and cannot match the issuer, so the certificate is
+  pinned by thumbprint (T-06, D-Q01). Rate limit (F-302). Forwarding (F-304): Event Hubs REST with the
+  gateway's managed identity; the operation policies validate the XML and replace the body with JSON.
+  Named values: mock-nat-ip (outbound IP of the mock side), mock-hes-client-thumbprint (T-06).
+-->
+<policies>
+  <inbound>
+    <base />
+    <ip-filter action="allow">
+      <address>{{mock-nat-ip}}</address>
+    </ip-filter>
+    <validate-client-certificate validate-revocation="false" validate-trust="false" validate-not-before="true" validate-not-after="true" ignore-error="false">
+      <identities>
+        <identity thumbprint="{{mock-hes-client-thumbprint}}" />
+      </identities>
+    </validate-client-certificate>
+    <rate-limit-by-key calls="60" renewal-period="60" counter-key="@(context.Subscription.Id)" />
+    <choose>
+      <when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault(&quot;X-Request-Id&quot;, &quot;&quot;)))">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"X-Request-Id header is required"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <!-- Event Hubs turns HTTP headers into custom properties: keep only what Eventstream needs. Eventstream sources at
+         feature level Basic read only the body, so the operation policies also write dataType and requestId into the
+         JSON body (D-53, D-55). -->
+    <set-variable name="requestId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Request-Id&quot;, &quot;&quot;))" />
+    <set-header name="requestId" exists-action="override">
+      <value>@((string)context.Variables["requestId"])</value>
+    </set-header>
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-header name="X-Request-Id" exists-action="delete" />
+    <authentication-managed-identity resource="https://eventhubs.azure.net" />
+    <rewrite-uri template="/messages" copy-unmatched-params="false" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <choose>
+      <when condition="@(context.Response.StatusCode == 201)">
+        <return-response>
+          <set-status code="202" reason="Accepted" />
+          <set-header name="X-Request-Id" exists-action="override">
+            <value>@((string)context.Variables.GetValueOrDefault("requestId", ""))</value>
+          </set-header>
+        </return-response>
+      </when>
+      <otherwise>
+        <!-- Event Hubs failures surface as 5xx so that the sender retries; the body is not echoed. -->
+        <return-response>
+          <set-status code="503" reason="Service Unavailable" />
+        </return-response>
+      </otherwise>
+    </choose>
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

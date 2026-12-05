@@ -1,0 +1,33 @@
+// Shared part of the cost queries of the workbook (T-38, FR-20). infra/modules/workbook.bicep replaces the placeholders in
+// double braces (prices and the agent-to-deployment map come from infra/main.bicep and src/agentrun/config/agents.json);
+// tests/integration/monitoring/Invoke-CostWorkbookQuery.ps1 runs the same text against the workspace.
+// Source: the launch span of the runner (src/agentrun/ama17_agentrun/runner.py). It carries the agent, the executed runs,
+// the registered proposals and the input and output tokens of all runs of the launch. ama17.modelCalls (model calls incl.
+// the schema retry) exists from T-38 on; for older launches the calls are the Foundry Responses calls of the same trace
+// when the trace holds one launch, else the executed runs (lower bound).
+let prices = datatable(deployment: string, inputUsdPer1M: real, outputUsdPer1M: real) [
+{{PRICES}}
+];
+let agentModels = datatable(agent: string, deployment: string) [
+{{AGENT_MODELS}}
+];
+let launches = AppDependencies
+    | where Name == "ama17.launch"
+    | extend agent = tostring(Properties["ama17.agent"]), status = tostring(Properties["ama17.status"])
+    | where status != "duplicate"
+    | project TimeGenerated, OperationId, launchId = tostring(Properties["ama17.launch_id"]), agent,
+        trigger = tostring(Properties["ama17.trigger"]), status,
+        runs = coalesce(toint(Properties["ama17.executed"]), 0), proposals = coalesce(toint(Properties["ama17.registered"]), 0),
+        inputTokens = coalesce(tolong(Properties["ama17.inputTokens"]), 0), outputTokens = coalesce(tolong(Properties["ama17.outputTokens"]), 0),
+        callsOnSpan = toint(Properties["ama17.modelCalls"]);
+let launchesPerTrace = launches | summarize launchesInTrace = count() by OperationId;
+let responsesPerTrace = AppDependencies
+    | where Name endswith "/openai/v1/responses"
+    | summarize responsesInTrace = count() by OperationId;
+let costLaunches = launches
+    | lookup kind=leftouter launchesPerTrace on OperationId
+    | lookup kind=leftouter responsesPerTrace on OperationId
+    | extend modelCalls = case(isnotnull(callsOnSpan), callsOnSpan, launchesInTrace == 1, coalesce(responsesInTrace, 0), runs)
+    | lookup kind=leftouter agentModels on agent
+    | lookup kind=leftouter prices on deployment
+    | extend costUsd = (inputTokens * inputUsdPer1M + outputTokens * outputUsdPer1M) / 1000000.0;

@@ -1,0 +1,17 @@
+// Errors and availability reported by the Azure services themselves (health workbook, T-74). Log Analytics, platform
+// metrics sent by the diagnostic settings. Foundry and Content Safety: failed calls and calls blocked by the quota (429).
+// Storage, Key Vault and Cosmos DB: the lowest availability in the period (100 means no failed request). Key Vault and
+// Cosmos DB export availability as a ratio (1 = 100%), Storage as a percentage, so the ratio is scaled.
+// Event Hubs: server errors, user errors and throttled requests.
+AzureMetrics
+| where (ResourceProvider == "MICROSOFT.COGNITIVESERVICES" and MetricName in ("TotalErrors", "BlockedCalls"))
+    or (ResourceProvider in ("MICROSOFT.STORAGE", "MICROSOFT.KEYVAULT") and MetricName == "Availability")
+    or (ResourceProvider == "MICROSOFT.DOCUMENTDB" and MetricName == "ServiceAvailability")
+    or (ResourceProvider == "MICROSOFT.EVENTHUB" and MetricName in ("ServerErrors", "UserErrors", "ThrottledRequests"))
+| extend isAvailability = MetricName endswith "Availability"
+| extend percent = iff(ResourceProvider in ("MICROSOFT.KEYVAULT", "MICROSOFT.DOCUMENTDB"), Average * 100, Average)
+| summarize total = sum(Total), lowest = min(percent), lastSeen = max(TimeGenerated) by resource = Resource, metric = MetricName, isAvailability
+| extend value = iff(isAvailability, round(lowest, 2), total), unit = iff(isAvailability, "% (lowest in period)", "calls")
+| extend state = iff((isAvailability and value < 100) or (not(isAvailability) and value > 0), "Check", "OK")
+| project state, resource, metric, value, unit, lastSeen
+| order by state desc, resource asc, metric asc

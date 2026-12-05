@@ -1,0 +1,12 @@
+scenario: X1_consent_change
+title: Consent withdrawn / expired
+description: MTR-0002 withdraws the prepaid consent and MTR-0005's notification consent expires (used with S2; 03 GAP-26).
+customers:
+  - meterId: MTR-0002
+    consent:
+      - type: PREPAID_CHOICE
+        withdrawnOn: "+0d"
+  - meterId: MTR-0005
+    consent:
+      - type: NOTIFICATION_CHANNEL
+        expiresOn: "+0d"

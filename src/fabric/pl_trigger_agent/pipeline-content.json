@@ -1,0 +1,36 @@
+{
+  "properties": {
+    "description": "AMA-17 alert launch (T-20; 04 D-33): Activator -> this pipeline -> nb_run_agent -> managed private endpoint -> POST /runs of the closed runner. The runner runs each correlation_id once.",
+    "parameters": {
+      "agent": { "type": "string", "defaultValue": "" },
+      "trigger": { "type": "string", "defaultValue": "alert" },
+      "target": { "type": "string", "defaultValue": "{}" },
+      "rule": { "type": "string", "defaultValue": "" },
+      "route": { "type": "string", "defaultValue": "runs" },
+      "correlation_id": { "type": "string", "defaultValue": "" },
+      "data_time": { "type": "string", "defaultValue": "" }
+    },
+    "activities": [
+      {
+        "name": "run_agent",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": { "timeout": "0.00:30:00", "retry": 1, "retryIntervalInSeconds": 60, "secureOutput": false, "secureInput": false },
+        "typeProperties": {
+          "notebookId": "{{NB_RUN_AGENT_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "route": { "value": { "value": "@pipeline().parameters.route", "type": "Expression" }, "type": "string" },
+            "agent": { "value": { "value": "@pipeline().parameters.agent", "type": "Expression" }, "type": "string" },
+            "trigger": { "value": { "value": "@pipeline().parameters.trigger", "type": "Expression" }, "type": "string" },
+            "target": { "value": { "value": "@pipeline().parameters.target", "type": "Expression" }, "type": "string" },
+            "rule": { "value": { "value": "@pipeline().parameters.rule", "type": "Expression" }, "type": "string" },
+            "correlation_id": { "value": { "value": "@pipeline().parameters.correlation_id", "type": "Expression" }, "type": "string" },
+            "data_time": { "value": { "value": "@pipeline().parameters.data_time", "type": "Expression" }, "type": "string" }
+          },
+          "sessionTag": "ama17_agent"
+        }
+      }
+    ]
+  }
+}

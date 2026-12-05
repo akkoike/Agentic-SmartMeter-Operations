@@ -1,0 +1,53 @@
+<!--
+  Temporary probe API "ama17-mtls-probe" for T-06 (design doc D-Q01). Checks mutual TLS on its own, before the inbound
+  API exists: the pinned client certificate of the mock HES (named value mock-hes-client-thumbprint) gets 200 with the
+  certificate subject and thumbprint; anything else fails validate-client-certificate. Removed with
+  infra/scripts/postdeploy/3c-mtls.ps1 -RemoveProbe once the inbound API is verified (T-08).
+-->
+<policies>
+  <inbound>
+    <base />
+    <validate-client-certificate validate-revocation="false" validate-trust="false" validate-not-before="true" validate-not-after="true" ignore-error="false">
+      <identities>
+        <identity thumbprint="{{mock-hes-client-thumbprint}}" />
+      </identities>
+    </validate-client-certificate>
+    <return-response>
+      <set-status code="200" reason="OK" />
+      <set-header name="Content-Type" exists-action="override">
+        <value>application/json</value>
+      </set-header>
+      <set-body>@{
+        var certificate = context.Request.Certificate;
+        var result = new JObject();
+        result["subject"] = certificate.Subject;
+        result["thumbprint"] = certificate.Thumbprint;
+        return result.ToString(Newtonsoft.Json.Formatting.None);
+      }</set-body>
+    </return-response>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+    <!-- Diagnostic for the probe only: why validation failed and whether a certificate reached the gateway. -->
+    <return-response>
+      <set-status code="401" reason="Unauthorized" />
+      <set-header name="Content-Type" exists-action="override">
+        <value>application/json</value>
+      </set-header>
+      <set-body>@{
+        var result = new JObject();
+        result["reason"] = context.LastError.Reason;
+        result["message"] = context.LastError.Message;
+        result["certificatePresented"] = context.Request.Certificate != null;
+        result["issuer"] = context.Request.Certificate == null ? null : context.Request.Certificate.Issuer;
+        return result.ToString(Newtonsoft.Json.Formatting.None);
+      }</set-body>
+    </return-response>
+  </on-error>
+</policies>

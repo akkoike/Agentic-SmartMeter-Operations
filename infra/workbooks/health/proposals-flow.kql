@@ -1,0 +1,20 @@
+// Proposals per day: registered, approved, rejected, received by the field and expired (health workbook, T-74). Log
+// Analytics, spans of the agent runner and the proposal service, and the log line of the expiry timer
+// (src/propapi/function_app.py: "expire_timer: <n> expired"). Many expired proposals mean nobody decided in time.
+let registered = AppDependencies
+    | where Name == "ama17.launch" and tostring(Properties["ama17.status"]) != "duplicate"
+    | project TimeGenerated, step = "1 registered", n = tolong(coalesce(toint(Properties["ama17.registered"]), 0));
+let decided = AppDependencies
+    | where Name == "ama17.proposal.decision" and Success
+    | project TimeGenerated, step = iff(tostring(Properties["ama17.decision"]) == "reject", "3 rejected", "2 approved"), n = 1;
+let received = AppDependencies
+    | where Name == "ama17.proposal.ack" and Success
+    | project TimeGenerated, step = "4 received", n = 1;
+let expired = AppTraces
+    | where Message startswith "expire_timer:" and Message endswith " expired"
+    | parse Message with "expire_timer: " expiredCount:long " expired"
+    | project TimeGenerated, step = "5 expired", n = expiredCount;
+union registered, decided, received, expired
+| summarize registered = sumif(n, step == "1 registered"), approved = sumif(n, step == "2 approved"), rejected = sumif(n, step == "3 rejected"),
+    received = sumif(n, step == "4 received"), expired = sumif(n, step == "5 expired") by day = startofday(TimeGenerated)
+| order by day desc

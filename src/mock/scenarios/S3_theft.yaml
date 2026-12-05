@@ -1,0 +1,16 @@
+scenario: S3_theft
+title: S3 Theft indication
+description: MTR-0001 reports a magnetic tamper, records only 35 % of its consumption, and TR-01 loss rises.
+meters:
+  - id: MTR-0001
+    inject:
+      - at: "+0m"
+        event: MAGNETIC_TAMPER
+      - from: "+0m"
+        to: "+48h"
+        meteredFactor: 0.35
+assets:
+  - id: TR-01
+    from: "+0m"
+    to: "+48h"
+    commercialLossAddKWh: 0.2   # per 15 minutes; with the tampered meter about +6 points on TR-01 (well above the 2-point worsening threshold)

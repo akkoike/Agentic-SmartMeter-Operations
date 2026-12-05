@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Local harness for the API Management policy expressions in infra/apim/policies (D-Q08). policy_harness.py (used by
+    tests/unit/apim/test_policy_transform.py and the contract test in tests/contract) copies this project to a
+    temporary folder, generates Transforms.cs from the set-body code of each policy, builds and runs it.
+    It checks that the code compiles and transforms correctly; it does not check the API Management allow-list of
+    .NET types, which only the deployed gateway enforces (T-08).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+</Project>

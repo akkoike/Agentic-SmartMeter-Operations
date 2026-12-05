@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IEC 61968-9 EndDeviceEvents, simplified for the demo (I-02). EndDeviceEventType/@ref uses the event types of
+  spec 6.3; production replaces them with CIM event codes. Registered in API Management as "cim-enddeviceevents-payload".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/EndDeviceEvents#"
+           targetNamespace="http://iec.ch/TC57/2011/EndDeviceEvents#"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="UtcDateTime">
+    <xs:restriction base="xs:dateTime">
+      <xs:pattern value=".+Z"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._\-]{1,64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Uuid">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EventTypeRef">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="POWER_OUTAGE"/>
+      <xs:enumeration value="POWER_RESTORE"/>
+      <xs:enumeration value="COVER_OPEN"/>
+      <xs:enumeration value="MAGNETIC_TAMPER"/>
+      <xs:enumeration value="REVERSE_FLOW"/>
+      <xs:enumeration value="LOW_CREDIT"/>
+      <xs:enumeration value="RELAY_OPEN"/>
+      <xs:enumeration value="RELAY_CLOSE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Severity">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="INFO"/>
+      <xs:enumeration value="WARN"/>
+      <xs:enumeration value="CRITICAL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DetailName">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z][A-Za-z0-9_]{0,63}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="EndDeviceEvents">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="EndDeviceEvent" maxOccurs="1000">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mRID" type="Uuid"/>
+              <xs:element name="createdDateTime" type="UtcDateTime"/>
+              <xs:element name="EndDeviceEventType">
+                <xs:complexType>
+                  <xs:attribute name="ref" type="EventTypeRef" use="required"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="severity" type="Severity"/>
+              <xs:element name="Assets">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="mRID" type="Identifier"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="EndDeviceEventDetails" minOccurs="0" maxOccurs="20">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="name" type="DetailName"/>
+                    <xs:element name="value">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:maxLength value="256"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

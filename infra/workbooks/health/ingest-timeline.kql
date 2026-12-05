@@ -1,0 +1,11 @@
+// Messages per 15 minutes on the way in (health workbook, T-74). Log Analytics. A gap in one line but not in the one before
+// shows where the path stopped: API Management received, Event Hubs stored, Fabric read.
+let ingest = ApiManagementGatewayLogs
+    | where ApiId == "ama17-ingest"
+    | summarize messages = count() by TimeGenerated = bin(TimeGenerated, 15m), series = strcat("Received ", OperationId);
+let hub = AzureMetrics
+    | where ResourceProvider == "MICROSOFT.EVENTHUB" and MetricName in ("IncomingMessages", "OutgoingMessages")
+    | summarize messages = tolong(sum(Total)) by TimeGenerated = bin(TimeGenerated, 15m),
+        series = iff(MetricName == "IncomingMessages", "Written to Event Hubs", "Read from Event Hubs (Fabric)");
+union ingest, hub
+| order by TimeGenerated asc

@@ -1,0 +1,10 @@
+costLaunches
+| summarize launches = count(), runs = sum(runs), modelCalls = sum(modelCalls), inputTokens = sum(inputTokens),
+    outputTokens = sum(outputTokens), proposals = sum(proposals), costUsd = sum(costUsd) by agent, deployment
+| extend businessUnit = iff(agent == "A-01", "1 reconciliation run", "1 proposal"), units = iff(agent == "A-01", runs, proposals)
+| extend usdPerUnit = iff(units > 0, costUsd / units, real(null)), usdPerRun = iff(runs > 0, costUsd / runs, real(null)),
+    usdPerProposal = iff(proposals > 0, costUsd / proposals, real(null)),
+    tokensPerCall = iff(modelCalls > 0, (inputTokens + outputTokens) / modelCalls, long(null))
+| project agent, deployment, launches, runs, modelCalls, inputTokens, outputTokens, tokensPerCall, proposals, costUsd,
+    businessUnit, units, usdPerUnit, usdPerRun, usdPerProposal
+| order by agent asc

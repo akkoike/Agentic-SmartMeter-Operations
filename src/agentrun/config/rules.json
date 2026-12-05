@@ -1,0 +1,15 @@
+{
+  "version": "2026-11-05.1",
+  "description": "Global-standard common rules (spec 5.5.1, R-01 to R-05). Countries may override any value; the demo uses the defaults only.",
+  "default": {
+    "noticeDays": 7,
+    "quietHours": { "start": "18:00", "end": "08:00" },
+    "weekend": ["SATURDAY", "SUNDAY"],
+    "holidays": [],
+    "lowCreditDays": 3,
+    "disconnectBalance": 0,
+    "protectedAllows": ["LOW_CREDIT_NOTICE", "RECONNECT"],
+    "requiredConsents": ["PREPAID_CHOICE", "NOTIFICATION_CHANNEL"]
+  },
+  "countries": {}
+}

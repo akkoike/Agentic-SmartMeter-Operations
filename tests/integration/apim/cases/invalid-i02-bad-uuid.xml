@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invalid: event mRID is not a UUID. Expected: XSD failure, HTTP 400. -->
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>EndDeviceEvents</Noun>
+    <Revision>1.0</Revision>
+    <Timestamp>2026-11-02T03:12:40Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>HES-JW-INVALID-0003</MessageID>
+  </Header>
+  <Payload>
+    <EndDeviceEvents xmlns="http://iec.ch/TC57/2011/EndDeviceEvents#">
+      <EndDeviceEvent>
+        <mRID>EVT-0001</mRID>
+        <createdDateTime>2026-11-02T03:11:58Z</createdDateTime>
+        <EndDeviceEventType ref="COVER_OPEN"/>
+        <severity>WARN</severity>
+        <Assets><mRID>MTR-0003</mRID></Assets>
+      </EndDeviceEvent>
+    </EndDeviceEvents>
+  </Payload>
+</RequestMessage>

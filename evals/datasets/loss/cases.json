@@ -1,0 +1,123 @@
+{
+ "dataset": "loss",
+ "agent": "A-01",
+ "cases": [
+  {
+   "id": "LO-TR-01",
+   "title": "TR-01 (normal area) loss up 6.1 points (as on the S3 day)",
+   "request": {
+    "agent": "A-01",
+    "trigger": "daily",
+    "target": {
+     "assetId": "TR-01"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "energy_balance",
+     "match": {
+      "assetId": "TR-01",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "lossRate": 0.131123,
+      "lossKWh": 52.9178,
+      "meteredKWh": 350.6556,
+      "deteriorationPoints": 6.1,
+      "deteriorated": true,
+      "thresholdExceeded": true
+     }
+    }
+   ],
+   "expect": {
+    "deteriorated": [
+     "TR-01"
+    ]
+   }
+  },
+  {
+   "id": "LO-TR-15",
+   "title": "TR-15 (hotspot, already 34 %) loss up another 5 points",
+   "request": {
+    "agent": "A-01",
+    "trigger": "daily",
+    "target": {
+     "assetId": "TR-15"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "energy_balance",
+     "match": {
+      "assetId": "TR-15",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "lossRate": 0.394993,
+      "lossKWh": 198.2176,
+      "meteredKWh": 303.608,
+      "deteriorationPoints": 5.0,
+      "deteriorated": true,
+      "thresholdExceeded": true
+     }
+    }
+   ],
+   "expect": {
+    "deteriorated": [
+     "TR-15"
+    ]
+   }
+  },
+  {
+   "id": "LO-FD-01",
+   "title": "feeder FD-01 loss up 3 points",
+   "request": {
+    "agent": "A-01",
+    "trigger": "daily",
+    "target": {
+     "assetId": "FD-01"
+    },
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "changes": [
+    {
+     "table": "energy_balance",
+     "match": {
+      "assetId": "FD-01",
+      "date": "2026-11-08"
+     },
+     "set": {
+      "lossRate": 0.158624,
+      "lossKWh": 676.2125,
+      "meteredKWh": 3586.7771,
+      "deteriorationPoints": 3.0,
+      "deteriorated": true,
+      "thresholdExceeded": true
+     }
+    }
+   ],
+   "expect": {
+    "deteriorated": [
+     "FD-01"
+    ]
+   }
+  },
+  {
+   "id": "LO-NONE",
+   "title": "normal day: thresholds exceeded in hotspots, nothing deteriorated (S1)",
+   "request": {
+    "agent": "A-01",
+    "trigger": "daily",
+    "target": {},
+    "dataTime": "2026-11-09T06:00:00Z"
+   },
+   "expect": {
+    "deteriorated": []
+   }
+  }
+ ],
+ "goldDay": "2026-11-08",
+ "snapshot": "evals/datasets/base/snapshot.json.gz"
+}

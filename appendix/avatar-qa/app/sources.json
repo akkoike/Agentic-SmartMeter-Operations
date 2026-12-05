@@ -1,0 +1,22 @@
+{
+  "description": "Files the avatar may use as grounding. Only files that are safe to publish (docs/ may be added; it is public since 2026-11-21).",
+  "files": [
+    "README.md",
+    "appendix/QA.md",
+    "specs/001-loss-reduction/01-problem.md",
+    "specs/001-loss-reduction/02-spec.md",
+    "specs/001-loss-reduction/03-spec-analysis.md",
+    "specs/001-loss-reduction/04-architecture-review.md",
+    "specs/001-loss-reduction/05-plan.md",
+    "specs/001-loss-reduction/06-tasks.md",
+    "specs/001-loss-reduction/07-evaluation.md",
+    "specs/001-loss-reduction/08-governance.md",
+    "src/agentrun/README.md",
+    "src/propapi/README.md",
+    "src/review/README.md",
+    "src/data/README.md",
+    "infra/scripts/ops/README.md",
+    "evals/README.md",
+    "appendix/avatar-qa/README.md"
+  ]
+}

@@ -1,0 +1,15 @@
+// Azure service incidents, planned maintenance and advisories of the last 14 days that touch the demo regions (health
+// workbook, T-74). Azure Resource Graph, subscription scope. "Global" events are kept because they can affect every region.
+// Column names avoid status and title, which Resource Graph does not accept as group keys.
+servicehealthresources
+| where type =~ "microsoft.resourcehealth/events"
+| extend eventKind = tostring(properties.EventType), eventStatus = tostring(properties.Status), eventTitle = tostring(properties.Title),
+    updated = todatetime(properties.LastUpdateTime), impact = properties.Impact, trackingId = name
+| where eventStatus =~ "Active" or updated > ago(14d)
+| mv-expand impact
+| extend service = tostring(impact.ImpactedService), impactedRegions = impact.ImpactedRegions
+| mv-expand impactedRegions
+| extend region = tostring(impactedRegions.ImpactedRegion)
+| where region in~ ({{REGIONS}}, "Global")
+| summarize regions = make_set(region), services = make_set(service), updated = max(updated) by trackingId, eventKind, eventStatus, eventTitle
+| order by eventStatus asc, updated desc

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ama17-data"
+dynamic = ["version"]
+description = "Synthetic smart-meter data generator for the AMA-17 demo (synthetic data only)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+ama17-data = "ama17_data.cli:main"
+
+[tool.setuptools]
+packages = ["ama17_data"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ama17_data.__version__" }

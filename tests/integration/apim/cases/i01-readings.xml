@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RequestMessage xmlns="http://iec.ch/TC57/2011/schema/message">
+  <Header>
+    <Verb>created</Verb>
+    <Noun>MeterReadings</Noun>
+    <Revision>1.0</Revision>
+    <Timestamp>2026-11-02T00:31:05Z</Timestamp>
+    <Source>MOCK-HES-JW</Source>
+    <MessageID>HES-JW-20261102-0030-0001</MessageID>
+  </Header>
+  <Payload>
+    <MeterReadings xmlns="http://iec.ch/TC57/2011/MeterReadings#">
+      <MeterReading>
+        <Meter><mRID>MTR-0001</mRID></Meter>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0.1825</value>
+          <ReadingQualities><ReadingQualityType ref="VALID"/></ReadingQualities>
+          <ReadingType ref="importKWh"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0.0</value>
+          <ReadingType ref="exportKWh"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>229.8</value>
+          <ReadingType ref="voltageV"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>3.21</value>
+          <ReadingType ref="currentA"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0.962</value>
+          <ReadingType ref="powerFactor"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>412.50</value>
+          <ReadingType ref="balance"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:15:00Z</start><end>2026-11-02T00:30:00Z</end></timePeriod>
+          <value>0.1790</value>
+          <ReadingQualities><ReadingQualityType ref="ESTIMATED"/></ReadingQualities>
+          <ReadingType ref="importKWh"/>
+        </Readings>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:15:00Z</start><end>2026-11-02T00:30:00Z</end></timePeriod>
+          <value>412.32</value>
+          <ReadingType ref="balance"/>
+        </Readings>
+      </MeterReading>
+      <MeterReading>
+        <Meter><mRID>MTR-0002</mRID></Meter>
+        <Readings>
+          <timePeriod><start>2026-11-02T00:00:00Z</start><end>2026-11-02T00:15:00Z</end></timePeriod>
+          <value>0</value>
+          <ReadingQualities><ReadingQualityType ref="MISSING"/></ReadingQualities>
+          <ReadingType ref="importKWh"/>
+        </Readings>
+      </MeterReading>
+    </MeterReadings>
+  </Payload>
+</RequestMessage>

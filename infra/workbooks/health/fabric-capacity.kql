@@ -1,0 +1,6 @@
+// State of the Fabric capacity (health workbook, T-74). Azure Resource Graph. Fabric itself is not in Azure Monitor:
+// a paused capacity stops the eventstream, the notebooks, the pipelines and the alerts without any error in Azure.
+resources
+| where type =~ "microsoft.fabric/capacities"
+| where resourceGroup in~ ({{RESOURCE_GROUPS}})
+| project name, state = tostring(properties.state), sku = tostring(sku.name), location, resourceGroup

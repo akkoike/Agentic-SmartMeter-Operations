@@ -1,0 +1,7 @@
+scenario: S5_arrears
+title: S5 Arrears
+description: MTR-0016 leaves its two latest overdue bills unpaid. A-05 proposes a reminder and an instalment plan.
+customers:
+  - meterId: MTR-0016
+    unpaidPeriods: 2
+    lastNoticeAt: null

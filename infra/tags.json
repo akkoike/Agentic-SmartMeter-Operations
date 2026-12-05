@@ -1,0 +1,7 @@
+{
+  "project": "ama17",
+  "env": "dev",
+  "owner": "your-alias",
+  "expires": "2027-03-31",
+  "schedule": "weekday-0900-2000"
+}

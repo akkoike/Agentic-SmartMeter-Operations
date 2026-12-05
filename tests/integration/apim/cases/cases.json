@@ -1,0 +1,18 @@
+{
+  "description": "Representative requests for I-01 to I-04. Unit tests check the XSD and the local transformation; the integration test (T-08) sends them through API Management.",
+  "cases": [
+    { "name": "i01-readings", "path": "/v1/readings", "schemaId": "cim-meterreadings", "policy": "i01-readings.xml", "request": "i01-readings.xml", "xsdValid": true, "expectedStatus": 202, "expectedJson": "i01-readings.json" },
+    { "name": "i02-events", "path": "/v1/events", "schemaId": "cim-enddeviceevents", "policy": "i02-events.xml", "request": "i02-events.xml", "xsdValid": true, "expectedStatus": 202, "expectedJson": "i02-events.json" },
+    { "name": "i03-feeder-readings", "path": "/v1/feeder-readings", "schemaId": "cim-meterreadings", "policy": "i03-feeder-readings.xml", "request": "i03-feeder-readings.xml", "xsdValid": true, "expectedStatus": 202, "expectedJson": "i03-feeder-readings.json" },
+    { "name": "i04-customers", "path": "/v1/customers", "schemaId": "ama17-customers", "policy": "i04-customers.xml", "request": "i04-customers.xml", "xsdValid": true, "expectedStatus": 202, "expectedJson": "i04-customers.json" },
+    { "name": "i04-customers-last-part", "path": "/v1/customers", "schemaId": "ama17-customers", "policy": "i04-customers.xml", "request": "i04-customers-last-part.xml", "xsdValid": true, "expectedStatus": 202, "expectedJson": "i04-customers-last-part.json" },
+    { "name": "invalid-i01-unknown-readingtype", "path": "/v1/readings", "schemaId": "cim-meterreadings", "request": "invalid-i01-unknown-readingtype.xml", "xsdValid": false, "expectedStatus": 400 },
+    { "name": "invalid-i01-local-time", "path": "/v1/readings", "schemaId": "cim-meterreadings", "request": "invalid-i01-local-time.xml", "xsdValid": false, "expectedStatus": 400 },
+    { "name": "invalid-i02-bad-uuid", "path": "/v1/events", "schemaId": "cim-enddeviceevents", "request": "invalid-i02-bad-uuid.xml", "xsdValid": false, "expectedStatus": 400 },
+    { "name": "invalid-i04-with-pii", "path": "/v1/customers", "schemaId": "ama17-customers", "request": "invalid-i04-with-pii.xml", "xsdValid": false, "xsdErrorContains": "name", "expectedStatus": 400 },
+    { "name": "invalid-i04-billing-7", "path": "/v1/customers", "schemaId": "ama17-customers", "request": "invalid-i04-billing-7.xml", "xsdValid": false, "xsdErrorContains": "BillingHistory", "expectedStatus": 400 },
+    { "name": "invalid-i04-remarks-501", "path": "/v1/customers", "schemaId": "ama17-customers", "request": "invalid-i04-remarks-501.xml", "xsdValid": false, "xsdErrorContains": "remarks", "expectedStatus": 400 },
+    { "name": "invalid-i04-part-over-count", "path": "/v1/customers", "schemaId": "ama17-customers", "policy": "i04-customers.xml", "request": "invalid-i04-part-over-count.xml", "xsdValid": true, "expectedStatus": 400 },
+    { "name": "invalid-i01-usagepoint", "path": "/v1/readings", "schemaId": "cim-meterreadings", "request": "invalid-i01-usagepoint.xml", "xsdValid": true, "expectedStatus": 400 }
+  ]
+}

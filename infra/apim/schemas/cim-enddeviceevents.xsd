@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Request envelope for I-02 (meter events): IEC 61968-100 RequestMessage with an EndDeviceEvents payload.
+  Registered in API Management as schema "cim-enddeviceevents".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://iec.ch/TC57/2011/schema/message"
+           xmlns:ev="http://iec.ch/TC57/2011/EndDeviceEvents#"
+           targetNamespace="http://iec.ch/TC57/2011/schema/message"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="/schemas/cim-message-header"/>
+  <xs:import namespace="http://iec.ch/TC57/2011/EndDeviceEvents#" schemaLocation="/schemas/cim-enddeviceevents-payload"/>
+
+  <xs:element name="RequestMessage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Header" type="HeaderType"/>
+        <xs:element name="Payload">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ref="ev:EndDeviceEvents"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

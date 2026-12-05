@@ -1,0 +1,11 @@
+scenario: S2_low_credit
+title: S2 Low credit (prepaid)
+description: MTR-0002 balance drops below the low-credit threshold (100). A-03 proposes a low-credit notice.
+meters:
+  - id: MTR-0002
+    inject:
+      - at: "+0m"
+        balance: 80
+      - at: "+0m"
+        event: LOW_CREDIT
+        attributes: {balance: "80.00", threshold: "100.00"}

@@ -1,0 +1,32 @@
+# Dependabot version updates. Security updates (alerts and fix PRs) are enabled in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /src/agentrun
+      - /src/propapi
+      - /src/review
+      - /src/mock
+      - /src/data
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Demo is built and verified on the pinned versions; do not raise Python package version-update PRs.
+    ignore:
+      - dependency-name: "*"
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /src/mock
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /tests/unit/apim/harness
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

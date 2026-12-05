@@ -1,0 +1,4 @@
+# Raw E2E run records (tests/integration/e2e/Invoke-E2E.ps1 writes runs/<RunId>/*.json). They hold correlation,
+# launch and proposal IDs and timings of the demo environment; only the sanitized summaries in ../records are committed.
+*
+!.gitignore

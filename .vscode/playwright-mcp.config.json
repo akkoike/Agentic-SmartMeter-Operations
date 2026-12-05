@@ -1,0 +1,10 @@
+{
+  "browser": {
+    "launchOptions": {
+      "args": ["--lang=en-US"]
+    },
+    "contextOptions": {
+      "locale": "en-US"
+    }
+  }
+}
